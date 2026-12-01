@@ -1,0 +1,1496 @@
+# ============================================================================
+# ORION-IX Heavy Industrial Asteroid Mining Spaceship
+# Hero showcase asset modeled from examples/mining_ship/reference.png
+# Dimensions: ~18.6m (L) x 10.4m (W) x 7.0m (H), +Y up, nose faces +Z
+# ============================================================================
+
+asset "orion_mining_ship" {
+  tier production
+  category hero
+}
+
+# ============================================================================
+# MATERIALS (Industrial worn orange, gunmetal steel, forged dark armor, bronze pipes, chrome, glass)
+# ============================================================================
+
+material hull_orange {
+  base_color [0.72, 0.34, 0.11]
+  metallic 0.22
+  roughness 0.50
+}
+
+material hull_slate {
+  base_color [0.25, 0.27, 0.30]
+  metallic 0.52
+  roughness 0.45
+}
+
+material armor_dark {
+  base_color [0.13, 0.14, 0.16]
+  metallic 0.68
+  roughness 0.38
+}
+
+material steel_pipe {
+  base_color [0.46, 0.28, 0.17]
+  metallic 0.80
+  roughness 0.32
+}
+
+material chrome_rod {
+  base_color [0.76, 0.78, 0.80]
+  metallic 0.92
+  roughness 0.16
+}
+
+material glass_dark {
+  base_color [0.04, 0.07, 0.10]
+  metallic 0.18
+  roughness 0.06
+}
+
+material lamp_glow {
+  base_color [0.97, 0.98, 1.00]
+  metallic 0.04
+  roughness 0.12
+}
+
+# ============================================================================
+# PROFILES & PATHS (all explicitly authored, zero shape primitives)
+# ============================================================================
+
+# 12-segment circular cable profile (r = 0.048m) for hanging chin cables
+profile cable_r048 {
+  p0  [ 0.048,  0.000]
+  p1  [ 0.042,  0.024]
+  p2  [ 0.024,  0.042]
+  p3  [ 0.000,  0.048]
+  p4  [-0.024,  0.042]
+  p5  [-0.042,  0.024]
+  p6  [-0.048,  0.000]
+  p7  [-0.042, -0.024]
+  p8  [-0.024, -0.042]
+  p9  [ 0.000, -0.048]
+  p10 [ 0.024, -0.042]
+  p11 [ 0.042, -0.024]
+  closed true
+}
+
+# Hanging U-loop chin cable A (outer deeper loop below chin bumper)
+path chin_cable_path_a {
+  t0  [-0.58, 2.08, 6.26]
+  t1  [-0.54, 1.80, 6.32]
+  t2  [-0.44, 1.56, 6.38]
+  t3  [-0.26, 1.40, 6.42]
+  t4  [ 0.00, 1.34, 6.44]
+  t5  [ 0.26, 1.40, 6.42]
+  t6  [ 0.44, 1.56, 6.38]
+  t7  [ 0.54, 1.80, 6.32]
+  t8  [ 0.58, 2.08, 6.26]
+  closed false
+}
+
+# Hanging U-loop chin cable B (inner tighter loop slightly aft)
+path chin_cable_path_b {
+  t0  [-0.42, 2.06, 6.14]
+  t1  [-0.38, 1.84, 6.20]
+  t2  [-0.28, 1.65, 6.25]
+  t3  [-0.14, 1.54, 6.28]
+  t4  [ 0.00, 1.50, 6.30]
+  t5  [ 0.14, 1.54, 6.28]
+  t6  [ 0.28, 1.65, 6.25]
+  t7  [ 0.38, 1.84, 6.20]
+  t8  [ 0.42, 2.06, 6.14]
+  closed false
+}
+
+# Massive rear thruster nacelle outer casing + intake + exhaust bell (revolved around Z)
+profile thruster_nacelle {
+  p0  [0.00, -1.95]
+  p1  [0.52, -1.95]
+  p2  [0.58, -1.40]
+  p3  [0.72, -2.08]
+  p4  [0.84, -2.08]
+  p5  [0.90, -1.58]
+  p6  [0.95, -1.20]
+  p7  [0.88, -1.04]
+  p8  [0.97, -0.88]
+  p9  [0.97, -0.10]
+  p10 [0.90,  0.08]
+  p11 [0.98,  0.24]
+  p12 [0.98,  0.88]
+  p13 [0.91,  1.08]
+  p14 [1.04,  1.40]
+  p15 [1.02,  1.92]
+  p16 [0.88,  2.00]
+  p17 [0.76,  1.88]
+  p18 [0.70,  1.08]
+  p19 [0.22,  1.12]
+  p20 [0.16,  1.48]
+  p21 [0.00,  1.62]
+  closed false
+}
+
+# Segmented orange heat-shield ring collar wrapped around each thruster nacelle
+profile thruster_collar {
+  p0 [0.95, -0.84]
+  p1 [1.03, -0.80]
+  p2 [1.03, -0.14]
+  p3 [0.95, -0.10]
+  closed true
+}
+
+# Dorsal turret circular armored base ring (revolved around Y)
+profile turret_ring_prof {
+  p0 [0.00, 0.00]
+  p1 [0.82, 0.00]
+  p2 [0.86, 0.06]
+  p3 [0.86, 0.16]
+  p4 [0.76, 0.22]
+  p5 [0.00, 0.22]
+  closed false
+}
+
+# Dorsal autocannon barrel with cooling jacket & flared muzzle brake (revolved around Z)
+profile cannon_barrel_prof {
+  p0  [0.000, 0.00]
+  p1  [0.105, 0.00]
+  p2  [0.105, 0.65]
+  p3  [0.082, 0.70]
+  p4  [0.082, 1.55]
+  p5  [0.108, 1.60]
+  p6  [0.108, 1.88]
+  p7  [0.085, 1.92]
+  p8  [0.055, 1.92]
+  p9  [0.055, 1.72]
+  p10 [0.000, 1.72]
+  closed false
+}
+
+# Landing gear gleaming chrome oleo shock cylinder (revolved around Y)
+profile gear_oleo_prof {
+  p0 [0.00, 0.00]
+  p1 [0.15, 0.00]
+  p2 [0.15, 0.28]
+  p3 [0.10, 0.32]
+  p4 [0.10, 1.18]
+  p5 [0.16, 1.22]
+  p6 [0.16, 1.58]
+  p7 [0.00, 1.58]
+  closed false
+}
+
+# Multi-stage rotary mining drill auger (revolved around Z)
+profile drill_auger {
+  p0  [0.00, 0.00]
+  p1  [0.31, 0.00]
+  p2  [0.31, 0.22]
+  p3  [0.24, 0.28]
+  p4  [0.27, 0.44]
+  p5  [0.21, 0.50]
+  p6  [0.23, 0.68]
+  p7  [0.18, 0.76]
+  p8  [0.19, 0.96]
+  p9  [0.14, 1.04]
+  p10 [0.15, 1.24]
+  p11 [0.10, 1.38]
+  p12 [0.10, 1.54]
+  p13 [0.05, 1.68]
+  p14 [0.00, 1.74]
+  closed false
+}
+
+# Shoulder pivot drum profile (revolved around X)
+profile pivot_drum {
+  p0 [0.00, -0.32]
+  p1 [0.58, -0.32]
+  p2 [0.64, -0.22]
+  p3 [0.64,  0.22]
+  p4 [0.56,  0.32]
+  p5 [0.42,  0.32]
+  p6 [0.38,  0.24]
+  p7 [0.22,  0.24]
+  p8 [0.20,  0.34]
+  p9 [0.00,  0.34]
+  closed false
+}
+
+# Wrist trunnion hub profile (revolved around X)
+profile wrist_hub_prof {
+  p0 [0.00, -0.38]
+  p1 [0.36, -0.38]
+  p2 [0.42, -0.30]
+  p3 [0.42,  0.30]
+  p4 [0.36,  0.38]
+  p5 [0.24,  0.38]
+  p6 [0.20,  0.44]
+  p7 [0.00,  0.44]
+  closed false
+}
+
+# Hydraulic piston cylinder outer barrel (revolved around Z, 1.35m long)
+profile hydraulic_cyl {
+  p0 [0.00, 0.00]
+  p1 [0.14, 0.00]
+  p2 [0.16, 0.06]
+  p3 [0.16, 0.18]
+  p4 [0.13, 0.22]
+  p5 [0.13, 1.15]
+  p6 [0.16, 1.19]
+  p7 [0.16, 1.32]
+  p8 [0.11, 1.35]
+  p9 [0.00, 1.35]
+  closed false
+}
+
+# Chrome hydraulic inner piston rod (revolved around Z, 1.05m long)
+profile hydraulic_rod {
+  p0 [0.00, 0.00]
+  p1 [0.075, 0.00]
+  p2 [0.075, 0.96]
+  p3 [0.105, 0.98]
+  p4 [0.105, 1.05]
+  p5 [0.00, 1.05]
+  closed false
+}
+
+# 12-segment circular hydraulic pipe profile (r = 0.072m) for signature flank bundles
+profile pipe_r072 {
+  p0  [ 0.072,  0.000]
+  p1  [ 0.062,  0.036]
+  p2  [ 0.036,  0.062]
+  p3  [ 0.000,  0.072]
+  p4  [-0.036,  0.062]
+  p5  [-0.062,  0.036]
+  p6  [-0.072,  0.000]
+  p7  [-0.062, -0.036]
+  p8  [-0.036, -0.062]
+  p9  [ 0.000, -0.072]
+  p10 [ 0.036, -0.062]
+  p11 [ 0.062, -0.036]
+  closed true
+}
+
+# 12-segment thicker lower manifold pipe profile (r = 0.120m)
+profile pipe_r120 {
+  p0  [ 0.120,  0.000]
+  p1  [ 0.104,  0.060]
+  p2  [ 0.060,  0.104]
+  p3  [ 0.000,  0.120]
+  p4  [-0.060,  0.104]
+  p5  [-0.104,  0.060]
+  p6  [-0.120,  0.000]
+  p7  [-0.104, -0.060]
+  p8  [-0.060, -0.104]
+  p9  [ 0.000, -0.120]
+  p10 [ 0.060, -0.104]
+  p11 [ 0.104, -0.060]
+  closed true
+}
+
+# Signature 4-pipe curved S-bend hydraulic conduit paths along +X flank (mirrored to -X!)
+# Pipe 1 (uppermost outer conduit)
+path flank_pipe_path_1 {
+  t0 [2.42, 3.66,  2.95]
+  t1 [2.52, 3.68,  2.25]
+  t2 [2.62, 3.74,  1.65]
+  t3 [2.66, 3.96,  1.22]
+  t4 [2.62, 4.35,  0.90]
+  t5 [2.54, 4.72,  0.58]
+  t6 [2.48, 4.92,  0.15]
+  t7 [2.46, 4.96, -1.20]
+  t8 [2.48, 4.96, -3.40]
+  t9 [2.48, 4.92, -5.25]
+  closed false
+}
+
+# Pipe 2 (upper-mid conduit)
+path flank_pipe_path_2 {
+  t0 [2.46, 3.46,  2.95]
+  t1 [2.56, 3.48,  2.25]
+  t2 [2.66, 3.54,  1.60]
+  t3 [2.70, 3.76,  1.15]
+  t4 [2.66, 4.18,  0.80]
+  t5 [2.60, 4.56,  0.46]
+  t6 [2.58, 4.76,  0.00]
+  t7 [2.58, 4.78, -1.35]
+  t8 [2.60, 4.78, -3.50]
+  t9 [2.58, 4.76, -5.25]
+  closed false
+}
+
+# Pipe 3 (lower-mid conduit)
+path flank_pipe_path_3 {
+  t0 [2.50, 3.26,  2.95]
+  t1 [2.60, 3.28,  2.20]
+  t2 [2.70, 3.34,  1.52]
+  t3 [2.74, 3.56,  1.06]
+  t4 [2.72, 3.98,  0.70]
+  t5 [2.70, 4.38,  0.34]
+  t6 [2.72, 4.62, -0.15]
+  t7 [2.72, 4.64, -1.45]
+  t8 [2.74, 4.64, -3.55]
+  t9 [2.70, 4.62, -5.25]
+  closed false
+}
+
+# Pipe 4 (inner-upper conduit tucking over the radiator top shoulder)
+path flank_pipe_path_4 {
+  t0 [2.54, 3.06,  2.95]
+  t1 [2.64, 3.08,  2.15]
+  t2 [2.74, 3.14,  1.45]
+  t3 [2.78, 3.36,  0.96]
+  t4 [2.78, 3.78,  0.58]
+  t5 [2.80, 4.20,  0.22]
+  t6 [2.86, 4.50, -0.25]
+  t7 [2.86, 4.56, -1.55]
+  t8 [2.86, 4.56, -3.60]
+  t9 [2.82, 4.54, -5.25]
+  closed false
+}
+
+# Pipe 5 (heavy lower main coolant manifold running straight into side pod)
+path flank_pipe_path_lo {
+  t0 [2.54, 2.74,  2.95]
+  t1 [2.66, 2.76,  2.05]
+  t2 [2.72, 2.82,  1.20]
+  t3 [2.76, 2.88,  0.55]
+  closed false
+}
+
+# ============================================================================
+# 1. PRIMARY FUSELAGE HULL (chamfered octagonal tapered spine, mirrored +X)
+# ============================================================================
+submesh hull {
+  topology closed
+  material hull_orange
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # --- Station 0: Nose prow & chin bumper (z ~ 6.1..6.65) ---
+  v m_b0  0.00 2.02  6.18
+  v o_b0  1.22 2.08  6.08
+  v o_m0  1.46 2.95  6.50
+  v o_s0  1.34 4.02  5.66
+  v m_t0  0.00 4.10  5.78
+
+  # --- Station 1: Rear of faceted cockpit canopy (z ~ 3.8..4.2) ---
+  v m_b1  0.00 1.74  4.05
+  v o_b1  1.65 1.88  4.05
+  v o_m1  2.26 3.05  4.20
+  v o_s1  1.92 4.64  3.85
+  v m_t1  0.00 4.78  3.95
+
+  # --- Station 2: Forward drill shoulder / upper deck crest (z ~ 1.5) ---
+  v m_b2  0.00 1.64  1.55
+  v o_b2  2.00 1.84  1.55
+  v o_m2  2.58 3.25  1.55
+  v o_s2  2.05 5.05  1.55
+  v m_t2  0.00 5.18  1.55
+
+  # --- Station 3: Mid hull front of side pods (z ~ -1.3) ---
+  v m_b3  0.00 1.64 -1.30
+  v o_b3  2.08 1.84 -1.30
+  v o_m3  2.68 3.35 -1.30
+  v o_s3  2.12 5.22 -1.30
+  v m_t3  0.00 5.34 -1.30
+
+  # --- Station 4: Aft hull behind side pods (z ~ -5.0) ---
+  v m_b4  0.00 1.74 -5.00
+  v o_b4  2.08 1.94 -5.00
+  v o_m4  2.68 3.45 -5.00
+  v o_s4  2.12 5.26 -5.00
+  v m_t4  0.00 5.38 -5.00
+
+  # --- Station 5: Rear engine bulkhead (z ~ -8.1) ---
+  v m_b5  0.00 2.02 -7.95
+  v o_b5  1.95 2.18 -7.95
+  v o_m5  2.48 3.55 -8.18
+  v o_s5  1.98 5.18 -8.08
+  v m_t5  0.00 5.30 -8.08
+
+  # Front nose cap (2 quads -> +Z)
+  v m_m0  0.00 2.98  6.64
+  f nose_lo   m_b0 o_b0 o_m0 m_m0
+  f nose_win  m_m0 o_m0 o_s0 m_t0
+
+  # Rear bulkhead cap (2 quads -> -Z)
+  v m_m5  0.00 3.60 -8.28
+  f rear_lo   o_b5 m_b5 m_m5 o_m5
+  f rear_hi   o_m5 m_m5 m_t5 o_s5
+
+  # Band 0 -> 1
+  f bot_01  m_b1 o_b1 o_b0 m_b0
+  f chn_01  o_b1 o_m1 o_m0 o_b0
+  f shd_01  o_m1 o_s1 o_s0 o_m0
+  f top_01  o_s1 m_t1 m_t0 o_s0
+
+  # Band 1 -> 2
+  f bot_12  m_b2 o_b2 o_b1 m_b1
+  f chn_12  o_b2 o_m2 o_m1 o_b1
+  f shd_12  o_m2 o_s2 o_s1 o_m1
+  f top_12  o_s2 m_t2 m_t1 o_s1
+
+  # Band 2 -> 3
+  f bot_23  m_b3 o_b3 o_b2 m_b2
+  f chn_23  o_b3 o_m3 o_m2 o_b2
+  f shd_23  o_m3 o_s3 o_s2 o_m2
+  f top_23  o_s3 m_t3 m_t2 o_s2
+
+  # Band 3 -> 4
+  f bot_34  m_b4 o_b4 o_b3 m_b3
+  f chn_34  o_b4 o_m4 o_m3 o_b3
+  f shd_34  o_m4 o_s4 o_s3 o_m3
+  f top_34  o_s4 m_t4 m_t3 o_s3
+
+  # Band 4 -> 5
+  f bot_45  m_b5 o_b5 o_b4 m_b4
+  f chn_45  o_b5 o_m5 o_m4 o_b4
+  f shd_45  o_m5 o_s5 o_s4 o_m4
+  f top_45  o_s5 m_t5 m_t4 o_s4
+
+  mir_x: mirror plane=x
+
+  # Recessed dorsal centerline mechanical trench across forward hood (top_12 & top_23 + mirrors)
+  ins_trench: inset faces([top_12, mir_x.m.top_12, top_23, mir_x.m.top_23]) amount=0.42 depth=-0.22 mode=region
+
+  # Bevel primary hull creases
+  bev_h: bevel edges(where(edges, angle > 16deg)) width=0.06 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_h.faces)
+  face_strength weak   faces(@bev_h.faces)
+}
+
+# ============================================================================
+# 1B. FACETED ARMORED COCKPIT CANOPY (3-pane front + side quarter + skylight)
+# ============================================================================
+submesh cockpit_canopy {
+  topology closed
+  material glass_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 35deg
+  }
+
+  # Sloped recessed glazing positioned cleanly proud of hull nose & flank planes (zero poke-through!)
+  v f_bl  0.00 3.04  6.74
+  v f_br  1.52 3.02  6.60
+  v f_tr  1.38 3.98  5.84
+  v f_tl  0.00 4.08  5.95
+
+  v s_br  2.26 3.12  4.72
+  v s_tr  1.96 4.42  4.44
+
+  v r_tl  0.00 4.70  4.46
+  v r_tr  1.62 4.56  4.42
+
+  # Backing vertices recessed safely inside hull
+  v bf_bl 0.00 2.94  6.32
+  v bf_br 1.24 2.92  6.22
+  v bf_tr 1.14 3.78  5.54
+  v bf_tl 0.00 3.84  5.62
+  v bs_br 1.88 3.02  4.56
+  v bs_tr 1.62 4.22  4.32
+  v br_tl 0.00 4.40  4.34
+  v br_tr 1.36 4.30  4.30
+
+  # Outer glazing faces (CCW outward)
+  f win_front f_bl f_br f_tr f_tl
+  f win_side  f_br s_br s_tr f_tr
+  f win_roof  f_tl f_tr r_tr r_tl
+  f win_tr    f_tr s_tr r_tr
+
+  # Back closure faces
+  f b_front   bf_tl bf_tr bf_br bf_bl
+  f b_side    bf_tr bs_tr bs_br bf_br
+  f b_roof    br_tl br_tr bf_tr bf_tl
+  f b_tr      br_tr bs_tr bf_tr
+
+  # Perimeter skirt closing outer to inner
+  f sk_bot_f  bf_bl bf_br f_br f_bl
+  f sk_bot_s  bf_br bs_br s_br f_br
+  f sk_aft_s  bs_br bs_tr s_tr s_br
+  f sk_aft_t  bs_tr br_tr r_tr s_tr
+  f sk_aft_r  br_tr br_tl r_tl r_tr
+
+  mir_cg: mirror plane=x
+}
+
+# ============================================================================
+# 1C. ARMORED COCKPIT WINDOW FRAME, MULLIONS & FRONT DEBRIS GUARD CAGE
+# ============================================================================
+submesh cockpit_frame_bar {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # Unit beveled structural bar (-0.5..0.5 on X/Y/Z) scaled per instance for mullions & guard rails
+  v p0 -0.5 -0.5 -0.5
+  v p1  0.5 -0.5 -0.5
+  v p2  0.5  0.5 -0.5
+  v p3 -0.5  0.5 -0.5
+  v p4 -0.5 -0.5  0.5
+  v p5  0.5 -0.5  0.5
+  v p6  0.5  0.5  0.5
+  v p7 -0.5  0.5  0.5
+
+  f bot p0 p1 p5 p4
+  f top p3 p7 p6 p2
+  f fr  p4 p5 p6 p7
+  f bk  p1 p0 p3 p2
+  f rt  p1 p2 p6 p5
+  f lt  p0 p4 p7 p3
+
+  bev_b: bevel edges(where(edges, angle > 30deg)) width=0.14 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_b.faces)
+  face_strength weak   faces(@bev_b.faces)
+}
+
+# Heavy outer window frame sill, brow, A-pillars, B-pillars & skylight frame (tightly aligned to cockpit_canopy!)
+instance cf_sill_c  of cockpit_frame_bar { pos [ 0.00, 3.04, 6.72] rot [ 0deg,  0deg,  0deg] scale [3.08, 0.14, 0.16] }
+instance cf_brow_c  of cockpit_frame_bar { pos [ 0.00, 4.06, 5.94] rot [ 0deg,  0deg,  0deg] scale [2.84, 0.15, 0.18] }
+instance cf_roof_bk of cockpit_frame_bar { pos [ 0.00, 4.68, 4.46] rot [ 0deg,  0deg,  0deg] scale [3.34, 0.14, 0.16] }
+
+# Angled A-pillars (left & right separating center windshield from quarter windows)
+instance cf_apil_l  of cockpit_frame_bar { pos [ 1.46, 3.51, 6.23] rot [-39deg,  7deg,  8deg] scale [0.16, 1.32, 0.18] }
+instance cf_apil_r  of cockpit_frame_bar { pos [-1.46, 3.51, 6.23] rot [-39deg, -7deg, -8deg] scale [0.16, 1.32, 0.18] }
+
+# Outer quarter-window B-pillars & lower/upper side frames (exact edge alignment!)
+instance cf_bpil_l  of cockpit_frame_bar { pos [ 2.13, 3.78, 4.59] rot [-12deg, 18deg, 13deg] scale [0.18, 1.44, 0.18] }
+instance cf_bpil_r  of cockpit_frame_bar { pos [-2.13, 3.78, 4.59] rot [-12deg, -18deg, -13deg] scale [0.18, 1.44, 0.18] }
+instance cf_ssill_l of cockpit_frame_bar { pos [ 1.90, 3.07, 5.66] rot [ -3deg, -21deg,  0deg] scale [0.16, 0.15, 2.08] }
+instance cf_ssill_r of cockpit_frame_bar { pos [-1.90, 3.07, 5.66] rot [ -3deg,  21deg,  0deg] scale [0.16, 0.15, 2.08] }
+instance cf_sbrow_l of cockpit_frame_bar { pos [ 1.68, 4.20, 5.14] rot [ 17deg, -22deg,  0deg] scale [0.16, 0.15, 1.62] }
+instance cf_sbrow_r of cockpit_frame_bar { pos [-1.68, 4.20, 5.14] rot [ 17deg,  22deg,  0deg] scale [0.16, 0.15, 1.62] }
+instance cf_rbar_l  of cockpit_frame_bar { pos [ 1.50, 4.30, 5.14] rot [ 21deg, -11deg,  0deg] scale [0.14, 0.13, 1.58] }
+instance cf_rbar_r  of cockpit_frame_bar { pos [-1.50, 4.30, 5.14] rot [ 21deg,  11deg,  0deg] scale [0.14, 0.13, 1.58] }
+
+# Protective armored debris-guard bars across front windshield (signature industrial grille)
+instance cf_grd_h1  of cockpit_frame_bar { pos [ 0.00, 3.32, 6.56] rot [ 0deg,  0deg,  0deg] scale [2.86, 0.042, 0.05] }
+instance cf_grd_h2  of cockpit_frame_bar { pos [ 0.00, 3.56, 6.37] rot [ 0deg,  0deg,  0deg] scale [2.78, 0.042, 0.05] }
+instance cf_grd_h3  of cockpit_frame_bar { pos [ 0.00, 3.80, 6.18] rot [ 0deg,  0deg,  0deg] scale [2.70, 0.042, 0.05] }
+instance cf_grd_v0  of cockpit_frame_bar { pos [ 0.00, 3.56, 6.38] rot [-39deg,  0deg,  0deg] scale [0.055, 1.20, 0.055] }
+instance cf_grd_v1l of cockpit_frame_bar { pos [ 0.48, 3.56, 6.35] rot [-39deg,  0deg,  2deg] scale [0.042, 1.20, 0.05] }
+instance cf_grd_v1r of cockpit_frame_bar { pos [-0.48, 3.56, 6.35] rot [-39deg,  0deg, -2deg] scale [0.042, 1.20, 0.05] }
+instance cf_grd_v2l of cockpit_frame_bar { pos [ 0.96, 3.55, 6.30] rot [-39deg,  0deg,  4deg] scale [0.042, 1.20, 0.05] }
+instance cf_grd_v2r of cockpit_frame_bar { pos [-0.96, 3.55, 6.30] rot [-39deg,  0deg, -4deg] scale [0.042, 1.20, 0.05] }
+
+# Upper-flank industrial armor ribs & recessed louver vents along sloped mid-forward hull (breaks up flat flank!)
+instance flk_vent_l  of cockpit_frame_bar { pos [ 2.28, 4.44,  1.90] rot [ 6deg, -4deg, 18deg] scale [0.16, 0.62, 2.35] material hull_slate }
+instance flk_vent_r  of cockpit_frame_bar { pos [-2.28, 4.44,  1.90] rot [ 6deg,  4deg,-18deg] scale [0.16, 0.62, 2.35] material hull_slate }
+instance flk_rib1_l  of cockpit_frame_bar { pos [ 2.32, 4.40,  2.80] rot [ 6deg, -4deg, 18deg] scale [0.18, 0.76, 0.14] }
+instance flk_rib2_l  of cockpit_frame_bar { pos [ 2.34, 4.46,  2.20] rot [ 6deg, -4deg, 18deg] scale [0.18, 0.76, 0.14] }
+instance flk_rib3_l  of cockpit_frame_bar { pos [ 2.36, 4.52,  1.60] rot [ 6deg, -4deg, 18deg] scale [0.18, 0.76, 0.14] }
+instance flk_rib4_l  of cockpit_frame_bar { pos [ 2.38, 4.58,  1.00] rot [ 6deg, -4deg, 18deg] scale [0.18, 0.76, 0.14] }
+instance flk_rib1_r  of cockpit_frame_bar { pos [-2.32, 4.40,  2.80] rot [ 6deg,  4deg,-18deg] scale [0.18, 0.76, 0.14] }
+instance flk_rib2_r  of cockpit_frame_bar { pos [-2.34, 4.46,  2.20] rot [ 6deg,  4deg,-18deg] scale [0.18, 0.76, 0.14] }
+instance flk_rib3_r  of cockpit_frame_bar { pos [-2.36, 4.52,  1.60] rot [ 6deg,  4deg,-18deg] scale [0.18, 0.76, 0.14] }
+instance flk_rib4_r  of cockpit_frame_bar { pos [-2.38, 4.58,  1.00] rot [ 6deg,  4deg,-18deg] scale [0.18, 0.76, 0.14] }
+
+# Rear bulkhead stern reactor manifold & docking hatch (makes iso_back view awesome!)
+instance stern_core  of cockpit_frame_bar { pos [ 0.00, 3.62, -8.30] scale [2.60, 1.85, 0.34] material hull_slate }
+instance stern_door  of cockpit_frame_bar { pos [ 0.00, 3.55, -8.46] scale [1.20, 1.35, 0.16] }
+instance stern_rib_l of cockpit_frame_bar { pos [ 1.10, 3.62, -8.45] scale [0.24, 1.75, 0.24] material hull_orange }
+instance stern_rib_r of cockpit_frame_bar { pos [-1.10, 3.62, -8.45] scale [0.24, 1.75, 0.24] material hull_orange }
+instance stern_vnt_1 of cockpit_frame_bar { pos [ 0.00, 4.78, -8.22] scale [2.30, 0.22, 0.24] }
+instance stern_vnt_2 of cockpit_frame_bar { pos [ 0.00, 2.42, -8.12] scale [2.30, 0.22, 0.24] }
+
+# ============================================================================
+# 1D. HEAVY CHIN BUMPER, TWIN FLOODLIGHTS & HANGING POWER CABLES
+# ============================================================================
+submesh chin_bumper {
+  topology closed
+  material hull_slate
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # Heavy armored front bumper block protruding from lower nose (z = 6.10..6.76, y = 2.04..2.94)
+  v m_b0 0.00 2.04 6.12
+  v m_b1 0.00 2.04 6.66
+  v m_t0 0.00 2.94 6.42
+  v m_t1 0.00 2.94 6.76
+
+  v o_b0 1.24 2.08 6.06
+  v o_b1 1.18 2.08 6.56
+  v o_t0 1.48 2.94 6.36
+  v o_t1 1.38 2.94 6.68
+
+  f bot   m_b0 o_b0 o_b1 m_b1
+  f top   o_t0 m_t0 m_t1 o_t1
+  f front m_b1 o_b1 o_t1 m_t1
+  f back  o_b0 m_b0 m_t0 o_t0
+  f side  o_b0 o_t0 o_t1 o_b1
+
+  mir_cb: mirror plane=x
+  bev_cb: bevel edges(where(edges, angle > 20deg)) width=0.045 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_cb.faces)
+  face_strength weak   faces(@bev_cb.faces)
+}
+
+# Headlight bezel frames (armor_dark) + glowing lenses (lamp_glow) + central winch guard
+instance hl_bezel_l of cockpit_frame_bar { pos [ 0.78, 2.50, 6.66] rot [-12deg,  8deg, 0deg] scale [0.52, 0.36, 0.18] }
+instance hl_bezel_r of cockpit_frame_bar { pos [-0.78, 2.50, 6.66] rot [-12deg, -8deg, 0deg] scale [0.52, 0.36, 0.18] }
+instance hl_lens_l  of cockpit_frame_bar { pos [ 0.78, 2.50, 6.72] rot [-12deg,  8deg, 0deg] scale [0.38, 0.24, 0.10] material lamp_glow }
+instance hl_lens_r  of cockpit_frame_bar { pos [-0.78, 2.50, 6.72] rot [-12deg, -8deg, 0deg] scale [0.38, 0.24, 0.10] material lamp_glow }
+instance chin_tow_l of cockpit_frame_bar { pos [ 0.30, 2.28, 6.70] rot [  0deg,  0deg, 0deg] scale [0.10, 0.44, 0.22] }
+instance chin_tow_r of cockpit_frame_bar { pos [-0.30, 2.28, 6.70] rot [  0deg,  0deg, 0deg] scale [0.10, 0.44, 0.22] }
+instance chin_bar_c of cockpit_frame_bar { pos [ 0.00, 2.48, 6.74] rot [  0deg,  0deg, 0deg] scale [0.76, 0.10, 0.14] }
+
+# Hanging swept U-loop hydraulic/power cables beneath chin bumper (exact reference signature!)
+submesh chin_cable_a {
+  topology closed
+  material armor_dark
+  shading {
+    normals smooth
+    auto_smooth 60deg
+  }
+  sw_ca: sweep profile=cable_r048 path=chin_cable_path_a frame=rmf cap=true
+}
+
+submesh chin_cable_b {
+  topology closed
+  material armor_dark
+  shading {
+    normals smooth
+    auto_smooth 60deg
+  }
+  sw_cb: sweep profile=cable_r048 path=chin_cable_path_b frame=rmf cap=true
+}
+
+# ============================================================================
+# 1E. DORSAL SPINE TRENCH CLAMP BARS, SERVICE HATCHES & VENTRAL REACTOR KEEL
+# ============================================================================
+# Dark recessed spine equipment deck sitting inside hull's inset dorsal trench
+instance spine_bed   of cockpit_frame_bar { pos [ 0.00, 4.92,  0.40] rot [ 7deg, 0deg, 0deg] scale [2.35, 0.16, 4.90] }
+# 4 transverse armored roll/clamping bars spanning the forward dorsal hood trench
+instance spine_bar1  of cockpit_frame_bar { pos [ 0.00, 4.86,  3.25] rot [11deg, 0deg, 0deg] scale [2.65, 0.16, 0.22] }
+instance spine_bar2  of cockpit_frame_bar { pos [ 0.00, 5.06,  2.10] rot [ 9deg, 0deg, 0deg] scale [2.80, 0.16, 0.24] }
+instance spine_bar3  of cockpit_frame_bar { pos [ 0.00, 5.22,  0.85] rot [ 5deg, 0deg, 0deg] scale [2.88, 0.16, 0.24] }
+instance spine_bar4  of cockpit_frame_bar { pos [ 0.00, 5.32, -0.45] rot [ 3deg, 0deg, 0deg] scale [2.92, 0.16, 0.24] }
+# Raised dorsal access hatch + brow rails
+instance spine_hatch of cockpit_frame_bar { pos [ 0.00, 5.14,  1.45] rot [ 6deg, 0deg, 0deg] scale [1.75, 0.20, 1.05] material hull_slate }
+instance brow_rail_l of cockpit_frame_bar { pos [ 1.38, 4.96,  2.40] rot [10deg, 0deg, 0deg] scale [0.12, 0.18, 2.40] }
+instance brow_rail_r of cockpit_frame_bar { pos [-1.38, 4.96,  2.40] rot [10deg, 0deg, 0deg] scale [0.12, 0.18, 2.40] }
+
+# Heavy lower belly keel / ventral reactor bay & protective ribs
+submesh ventral_keel {
+  topology closed
+  material hull_slate
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  v m_f0 0.00 1.48  3.10
+  v m_b0 0.00 1.48 -5.40
+  v m_f1 0.00 1.95  3.60
+  v m_b1 0.00 1.95 -5.90
+
+  v o_f0 1.18 1.54  3.00
+  v o_b0 1.28 1.54 -5.30
+  v o_f1 1.58 1.95  3.50
+  v o_b1 1.68 1.95 -5.80
+
+  f bot   m_b0 o_b0 o_f0 m_f0
+  f top   o_b1 m_b1 m_f1 o_f1
+  f front m_f0 o_f0 o_f1 m_f1
+  f back  o_b0 m_b0 m_b1 o_b1
+  f side  o_b0 o_b1 o_f1 o_f0
+
+  mir_vk: mirror plane=x
+  bev_vk: bevel edges(where(edges, angle > 20deg)) width=0.05 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_vk.faces)
+  face_strength weak   faces(@bev_vk.faces)
+}
+
+# ============================================================================
+# 2. RAISED DORSAL COMMAND BRIDGE, VIEWPORTS & AFT ENGINE COWLING
+# ============================================================================
+submesh dorsal_bridge {
+  topology closed
+  material hull_slate
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # Stepped sloped armored command house (z = -8.0 .. -1.9, y = 5.20 .. 6.32)
+  v m_fb  0.00 5.24 -1.90
+  v m_mb  0.00 5.28 -5.30
+  v m_bb  0.00 5.20 -8.00
+
+  v o_fb  1.78 5.24 -2.00
+  v o_mb  2.14 5.28 -5.30
+  v o_bb  2.10 5.20 -8.00
+
+  v m_ft  0.00 6.26 -2.90
+  v m_mt  0.00 6.34 -5.50
+  v m_bt  0.00 6.20 -7.70
+
+  v o_ft  1.26 6.26 -3.00
+  v o_mt  1.54 6.34 -5.50
+  v o_bt  1.58 6.20 -7.70
+
+  f bot0  m_mb o_mb o_fb m_fb
+  f bot1  m_bb o_bb o_mb m_mb
+  f front m_fb o_fb o_ft m_ft
+  f back  o_bb m_bb m_bt o_bt
+  f side0 o_mb o_mt o_ft o_fb
+  f side1 o_bb o_bt o_mt o_mb
+  f top0  o_mt m_mt m_ft o_ft
+  f top1  o_bt m_bt m_mt o_mt
+
+  mir_db: mirror plane=x
+
+  # Recessed armored bridge front & side observation viewports
+  ins_bfr: inset faces([front, mir_db.m.front]) amount=0.22 depth=-0.10 mode=region
+  ins_bsd: inset faces([side0, mir_db.m.side0]) amount=0.26 depth=-0.10 mode=individual
+
+  bev_db: bevel edges(where(edges, angle > 18deg)) width=0.05 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_db.faces)
+  face_strength weak   faces(@bev_db.faces)
+}
+
+# Bridge dark armored glazing panes + mullions
+instance br_glass_f  of cockpit_frame_bar { pos [ 0.00, 5.76, -2.46] rot [-44deg, 0deg, 0deg] scale [2.38, 0.72, 0.08] material glass_dark }
+instance br_mull_c   of cockpit_frame_bar { pos [ 0.00, 5.78, -2.42] rot [-44deg, 0deg, 0deg] scale [0.12, 0.80, 0.12] }
+instance br_mull_l   of cockpit_frame_bar { pos [ 0.82, 5.78, -2.44] rot [-44deg, 0deg, 0deg] scale [0.10, 0.80, 0.12] }
+instance br_mull_r   of cockpit_frame_bar { pos [-0.82, 5.78, -2.44] rot [-44deg, 0deg, 0deg] scale [0.10, 0.80, 0.12] }
+instance br_glass_sl of cockpit_frame_bar { pos [ 1.66, 5.78, -3.90] rot [ 0deg, -8deg, 28deg] scale [0.08, 0.62, 1.95] material glass_dark }
+instance br_glass_sr of cockpit_frame_bar { pos [-1.66, 5.78, -3.90] rot [ 0deg,  8deg,-28deg] scale [0.08, 0.62, 1.95] material glass_dark }
+
+# Chunky orange aft dorsal engine shoulders flanking the rear bridge deck (z = -5.4..-8.15)
+submesh dorsal_aft_shoulder {
+  topology closed
+  material hull_orange
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  v i_b0 1.48 5.20 -5.40
+  v i_b1 1.48 5.16 -8.10
+  v o_b0 2.68 5.16 -5.55
+  v o_b1 2.62 5.12 -8.10
+
+  v i_t0 1.48 6.32 -5.55
+  v i_t1 1.48 6.24 -7.95
+  v o_t0 2.48 6.28 -5.70
+  v o_t1 2.44 6.18 -7.95
+
+  f bot   i_b1 o_b1 o_b0 i_b0
+  f top   o_t1 i_t1 i_t0 o_t0
+  f front i_b0 o_b0 o_t0 i_t0
+  f back  o_b1 i_b1 i_t1 o_t1
+  f out   o_b1 o_t1 o_t0 o_b0
+  f inn   i_b0 i_t0 i_t1 i_b1
+
+  mir_das: mirror plane=x
+  ins_vent: inset faces([front, mir_das.m.front, back, mir_das.m.back]) amount=0.18 depth=-0.16 mode=individual
+  bev_das: bevel edges(where(edges, angle > 20deg)) width=0.05 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_das.faces)
+  face_strength weak   faces(@bev_das.faces)
+}
+
+# ============================================================================
+# 3. DORSAL DEFENSE TURRET (revolved base ring + armored cupola + twin autocannons)
+# ============================================================================
+submesh turret_ring {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_tr: revolve profile=turret_ring_prof axis=y segments=32 angle=360deg
+}
+
+instance tur_ring_inst of turret_ring { pos [0.00, 6.26, -4.35] }
+
+submesh turret_body {
+  topology closed
+  material hull_orange
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  v m_fb 0.00 6.42 -3.72
+  v m_bb 0.00 6.42 -5.06
+  v m_ft 0.00 7.02 -3.92
+  v m_bt 0.00 7.02 -4.92
+
+  v o_fb 0.56 6.42 -3.82
+  v o_bb 0.62 6.42 -5.00
+  v o_ft 0.44 7.02 -3.98
+  v o_bt 0.50 7.02 -4.86
+
+  f bot   m_bb o_bb o_fb m_fb
+  f front m_fb o_fb o_ft m_ft
+  f back  o_bb m_bb m_bt o_bt
+  f side  o_bb o_bt o_ft o_fb
+  f top   o_bt m_bt m_ft o_ft
+
+  mir_tb: mirror plane=x
+  bev_tb: bevel edges(where(edges, angle > 20deg)) width=0.05 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_tb.faces)
+  face_strength weak   faces(@bev_tb.faces)
+}
+
+submesh cannon_barrel {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_cb: revolve profile=cannon_barrel_prof axis=z segments=24 angle=360deg
+}
+
+# Gun mantlet, side ammo/optics pods, and twin forward-pointing autocannons!
+instance tur_mantlet of cockpit_frame_bar { pos [ 0.00, 6.72, -3.76] scale [0.76, 0.34, 0.32] }
+instance tur_optics  of cockpit_frame_bar { pos [ 0.58, 6.74, -4.25] scale [0.24, 0.28, 0.52] material hull_slate }
+instance tur_ammo    of cockpit_frame_bar { pos [-0.62, 6.70, -4.40] scale [0.26, 0.34, 0.68] material hull_slate }
+instance tur_gun_l   of cannon_barrel     { pos [ 0.16, 6.74, -3.72] rot [ 2deg, 5deg, 0deg] }
+instance tur_gun_r   of cannon_barrel     { pos [-0.16, 6.74, -3.72] rot [ 2deg, 5deg, 0deg] }
+# Roof comms antenna mast behind turret
+instance ant_base    of cockpit_frame_bar { pos [-1.15, 6.38, -6.55] scale [0.26, 0.24, 0.26] }
+instance ant_mast    of cockpit_frame_bar { pos [-1.15, 7.05, -6.55] scale [0.05, 1.25, 0.05] material chrome_rod }
+
+# ============================================================================
+# 4. LATERAL RADIATOR & 3-DOOR ARMORED CARGO BAY PODS + SIGNATURE FLANK PIPES
+# ============================================================================
+submesh side_pod {
+  topology closed
+  material hull_slate
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  v i_b0 2.48 2.05  0.70
+  v i_b1 2.48 2.05 -4.65
+  v i_t0 2.48 4.58  0.70
+  v i_t1 2.48 4.58 -4.65
+
+  v o_b0 3.98 2.05  0.70
+  v o_b1 3.98 2.05 -4.65
+  v o_lb0 4.32 2.42  0.80
+  v o_lb1 4.32 2.42 -4.55
+  v o_lt0 4.32 4.20  0.80
+  v o_lt1 4.32 4.20 -4.55
+  v o_t0 3.98 4.58  0.70
+  v o_t1 3.98 4.58 -4.65
+
+  v i_m0 2.48 2.42  0.70
+  v i_u0 2.48 4.20  0.70
+  v i_m1 2.48 2.42 -4.65
+  v i_u1 2.48 4.20 -4.65
+  f in_lo i_b0 i_m0 i_m1 i_b1
+  f in_md i_m0 i_u0 i_u1 i_m1
+  f in_hi i_u0 i_t0 i_t1 i_u1
+
+  f bot   i_b1 o_b1 o_b0 i_b0
+  f ch_lo o_b1 o_lb1 o_lb0 o_b0
+  f outer o_lb1 o_lt1 o_lt0 o_lb0
+  f ch_hi o_lt1 o_t1 o_t0 o_lt0
+  f top   o_t1 i_t1 i_t0 o_t0
+
+  f fr_lo i_b0 o_b0 o_lb0 i_m0
+  f fr_md i_m0 o_lb0 o_lt0 i_u0
+  f fr_hi i_u0 o_lt0 o_t0 i_t0
+
+  f bk_lo o_b1 i_b1 i_m1 o_lb1
+  f bk_md o_lb1 i_m1 i_u1 o_lt1
+  f bk_hi o_lt1 i_u1 i_t1 o_t1
+
+  mir_sp: mirror plane=x
+
+  # Deep recessed front radiator bay on both side pods!
+  ins_rad: inset faces([fr_md, mir_sp.m.fr_md]) amount=0.14 depth=-0.38 mode=individual
+  # Recessed rear bulkhead service panel
+  ins_pbk: inset faces([bk_md, mir_sp.m.bk_md]) amount=0.18 depth=-0.16 mode=individual
+
+  bev_sp: bevel edges(where(edges, angle > 20deg)) width=0.055 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_sp.faces)
+  face_strength weak   faces(@bev_sp.faces)
+}
+
+# Structural pylon tying side pods solidly to main fuselage (zero floating parts!)
+instance pod_pylon_l of cockpit_frame_bar { pos [ 2.45, 3.30, -1.95] scale [0.75, 2.05, 4.70] }
+instance pod_pylon_r of cockpit_frame_bar { pos [-2.45, 3.30, -1.95] scale [0.75, 2.05, 4.70] }
+
+# Bold orange beveled armor trim rails around the side pods (top, bottom, front radiator collar)
+instance pod_trim_tl of cockpit_frame_bar { pos [ 3.45, 4.54,  0.22] scale [1.58, 0.24, 1.18] material hull_orange }
+instance pod_trim_tr of cockpit_frame_bar { pos [-3.45, 4.54,  0.22] scale [1.58, 0.24, 1.18] material hull_orange }
+instance pod_trim_bl of cockpit_frame_bar { pos [ 3.45, 2.10,  0.22] scale [1.58, 0.24, 1.18] material hull_orange }
+instance pod_trim_br of cockpit_frame_bar { pos [-3.45, 2.10,  0.22] scale [1.58, 0.24, 1.18] material hull_orange }
+instance pod_trim_fl of cockpit_frame_bar { pos [ 4.24, 3.31,  0.76] scale [0.24, 1.94, 0.26] material hull_orange }
+instance pod_trim_fr of cockpit_frame_bar { pos [-4.24, 3.31,  0.76] scale [0.24, 1.94, 0.26] material hull_orange }
+instance pod_trim_il of cockpit_frame_bar { pos [ 2.58, 3.31,  0.74] scale [0.24, 1.94, 0.26] material hull_orange }
+instance pod_trim_ir of cockpit_frame_bar { pos [-2.58, 3.31,  0.74] scale [0.24, 1.94, 0.26] material hull_orange }
+
+# Orange chamfered upper & lower full-length bumper strips along outer cargo wall
+instance pod_rail_ul of cockpit_frame_bar { pos [ 4.18, 4.38, -1.95] rot [0deg, 0deg, -42deg] scale [0.46, 0.16, 5.25] material hull_orange }
+instance pod_rail_ur of cockpit_frame_bar { pos [-4.18, 4.38, -1.95] rot [0deg, 0deg,  42deg] scale [0.46, 0.16, 5.25] material hull_orange }
+instance pod_rail_ll of cockpit_frame_bar { pos [ 4.18, 2.24, -1.95] rot [0deg, 0deg,  42deg] scale [0.46, 0.16, 5.25] material hull_orange }
+instance pod_rail_lr of cockpit_frame_bar { pos [-4.18, 2.24, -1.95] rot [0deg, 0deg, -42deg] scale [0.46, 0.16, 5.25] material hull_orange }
+
+# 4 thick raised vertical structural divider ribs per side -> creating 3 distinct armored cargo bay doors!
+instance pod_rib1_l of cockpit_frame_bar { pos [ 4.35, 3.31,  0.32] scale [0.18, 1.88, 0.28] material hull_orange }
+instance pod_rib2_l of cockpit_frame_bar { pos [ 4.35, 3.31, -1.25] scale [0.18, 1.88, 0.24] }
+instance pod_rib3_l of cockpit_frame_bar { pos [ 4.35, 3.31, -2.85] scale [0.18, 1.88, 0.24] }
+instance pod_rib4_l of cockpit_frame_bar { pos [ 4.35, 3.31, -4.40] scale [0.18, 1.88, 0.26] }
+
+instance pod_rib1_r of cockpit_frame_bar { pos [-4.35, 3.31,  0.32] scale [0.18, 1.88, 0.28] material hull_orange }
+instance pod_rib2_r of cockpit_frame_bar { pos [-4.35, 3.31, -1.25] scale [0.18, 1.88, 0.24] }
+instance pod_rib3_r of cockpit_frame_bar { pos [-4.35, 3.31, -2.85] scale [0.18, 1.88, 0.24] }
+instance pod_rib4_r of cockpit_frame_bar { pos [-4.35, 3.31, -4.40] scale [0.18, 1.88, 0.26] }
+
+# Recessed dark door seam channels + latches & cargo panel hardware on all 3 bays per side
+instance pod_bay1_l of cockpit_frame_bar { pos [ 4.34, 3.31, -0.46] scale [0.08, 1.56, 1.10] material hull_orange }
+instance pod_bay2_l of cockpit_frame_bar { pos [ 4.34, 3.31, -2.05] scale [0.08, 1.56, 1.15] material hull_slate }
+instance pod_bay3_l of cockpit_frame_bar { pos [ 4.34, 3.31, -3.62] scale [0.08, 1.56, 1.10] material hull_slate }
+instance pod_lch1_l of cockpit_frame_bar { pos [ 4.40, 3.28, -0.46] scale [0.09, 0.42, 0.14] }
+instance pod_lch2_l of cockpit_frame_bar { pos [ 4.40, 3.28, -2.05] scale [0.09, 0.42, 0.14] }
+instance pod_lch3_l of cockpit_frame_bar { pos [ 4.40, 3.28, -3.62] scale [0.09, 0.42, 0.14] }
+
+instance pod_bay1_r of cockpit_frame_bar { pos [-4.34, 3.31, -0.46] scale [0.08, 1.56, 1.10] material hull_orange }
+instance pod_bay2_r of cockpit_frame_bar { pos [-4.34, 3.31, -2.05] scale [0.08, 1.56, 1.15] material hull_slate }
+instance pod_bay3_r of cockpit_frame_bar { pos [-4.34, 3.31, -3.62] scale [0.08, 1.56, 1.10] material hull_slate }
+instance pod_lch1_r of cockpit_frame_bar { pos [-4.40, 3.28, -0.46] scale [0.09, 0.42, 0.14] }
+instance pod_lch2_r of cockpit_frame_bar { pos [-4.40, 3.28, -2.05] scale [0.09, 0.42, 0.14] }
+instance pod_lch3_r of cockpit_frame_bar { pos [-4.40, 3.28, -3.62] scale [0.09, 0.42, 0.14] }
+
+# 10 beveled horizontal radiator louver blades inside each recessed front intake bay (20 total!)
+instance rad_l01 of cockpit_frame_bar { pos [ 3.41, 2.60, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_l02 of cockpit_frame_bar { pos [ 3.41, 2.76, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_l03 of cockpit_frame_bar { pos [ 3.41, 2.92, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_l04 of cockpit_frame_bar { pos [ 3.41, 3.08, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_l05 of cockpit_frame_bar { pos [ 3.41, 3.24, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_l06 of cockpit_frame_bar { pos [ 3.41, 3.40, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_l07 of cockpit_frame_bar { pos [ 3.41, 3.56, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_l08 of cockpit_frame_bar { pos [ 3.41, 3.72, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_l09 of cockpit_frame_bar { pos [ 3.41, 3.88, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_l10 of cockpit_frame_bar { pos [ 3.41, 4.04, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+
+instance rad_r01 of cockpit_frame_bar { pos [-3.41, 2.60, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_r02 of cockpit_frame_bar { pos [-3.41, 2.76, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_r03 of cockpit_frame_bar { pos [-3.41, 2.92, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_r04 of cockpit_frame_bar { pos [-3.41, 3.08, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_r05 of cockpit_frame_bar { pos [-3.41, 3.24, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_r06 of cockpit_frame_bar { pos [-3.41, 3.40, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_r07 of cockpit_frame_bar { pos [-3.41, 3.56, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_r08 of cockpit_frame_bar { pos [-3.41, 3.72, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_r09 of cockpit_frame_bar { pos [-3.41, 3.88, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+instance rad_r10 of cockpit_frame_bar { pos [-3.41, 4.04, 0.62] rot [18deg, 0deg, 0deg] scale [1.56, 0.055, 0.28] }
+
+# ============================================================================
+# 4B. SIGNATURE 4-PIPE S-BEND HYDRAULIC CONDUIT BUNDLES + CLAMPS (mirrored +X)
+# ============================================================================
+submesh flank_pipe_1 {
+  topology closed
+  material steel_pipe
+  shading { normals smooth auto_smooth 60deg }
+  sw_p1: sweep profile=pipe_r072 path=flank_pipe_path_1 frame=rmf cap=true
+  mir_p1: mirror plane=x
+}
+
+submesh flank_pipe_2 {
+  topology closed
+  material steel_pipe
+  shading { normals smooth auto_smooth 60deg }
+  sw_p2: sweep profile=pipe_r072 path=flank_pipe_path_2 frame=rmf cap=true
+  mir_p2: mirror plane=x
+}
+
+submesh flank_pipe_3 {
+  topology closed
+  material steel_pipe
+  shading { normals smooth auto_smooth 60deg }
+  sw_p3: sweep profile=pipe_r072 path=flank_pipe_path_3 frame=rmf cap=true
+  mir_p3: mirror plane=x
+}
+
+submesh flank_pipe_4 {
+  topology closed
+  material steel_pipe
+  shading { normals smooth auto_smooth 60deg }
+  sw_p4: sweep profile=pipe_r072 path=flank_pipe_path_4 frame=rmf cap=true
+  mir_p4: mirror plane=x
+}
+
+submesh flank_pipe_lo {
+  topology closed
+  material hull_slate
+  shading { normals smooth auto_smooth 60deg }
+  sw_pl: sweep profile=pipe_r120 path=flank_pipe_path_lo frame=rmf cap=true
+  mir_pl: mirror plane=x
+}
+
+# Heavy pipe clamping brackets strapping the 4-pipe bundle solidly onto the hull
+instance pclamp_1l of cockpit_frame_bar { pos [ 2.55, 3.36,  2.15] scale [0.24, 0.86, 0.22] }
+instance pclamp_2l of cockpit_frame_bar { pos [ 2.72, 3.72,  1.08] rot [38deg, 0deg, 0deg] scale [0.26, 0.86, 0.22] }
+instance pclamp_3l of cockpit_frame_bar { pos [ 2.66, 4.74, -0.50] scale [0.62, 0.56, 0.24] }
+instance pclamp_4l of cockpit_frame_bar { pos [ 2.66, 4.74, -2.50] scale [0.62, 0.56, 0.24] }
+instance pclamp_5l of cockpit_frame_bar { pos [ 2.66, 4.74, -4.40] scale [0.62, 0.56, 0.24] }
+
+instance pclamp_1r of cockpit_frame_bar { pos [-2.55, 3.36,  2.15] scale [0.24, 0.86, 0.22] }
+instance pclamp_2r of cockpit_frame_bar { pos [-2.72, 3.72,  1.08] rot [38deg, 0deg, 0deg] scale [0.26, 0.86, 0.22] }
+instance pclamp_3r of cockpit_frame_bar { pos [-2.66, 4.74, -0.50] scale [0.62, 0.56, 0.24] }
+instance pclamp_4r of cockpit_frame_bar { pos [-2.66, 4.74, -2.50] scale [0.62, 0.56, 0.24] }
+instance pclamp_5r of cockpit_frame_bar { pos [-2.66, 4.74, -4.40] scale [0.62, 0.56, 0.24] }
+
+# ============================================================================
+# 5. QUAD STACKED HEAVY THRUSTER NACELLES (2x2 = 4 pods, orange armor ribs, intake vanes & pylons!)
+# ============================================================================
+submesh engine_pod {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 42deg
+  }
+  rev_eng: revolve profile=thruster_nacelle axis=z segments=48 angle=360deg
+}
+
+submesh engine_orange_band {
+  topology closed
+  material hull_orange
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 42deg
+  }
+  rev_eb: revolve profile=thruster_collar axis=z segments=48 angle=360deg
+}
+
+# Heavy armored mounting pylons anchoring both upper & lower thruster nacelles into rear hull
+instance eng_pyl_ul of cockpit_frame_bar { pos [ 2.95, 4.92, -7.15] scale [1.75, 0.76, 2.35] material hull_slate }
+instance eng_pyl_ll of cockpit_frame_bar { pos [ 2.95, 2.82, -7.15] scale [1.75, 0.76, 2.35] material hull_slate }
+instance eng_pyl_ur of cockpit_frame_bar { pos [-2.95, 4.92, -7.15] scale [1.75, 0.76, 2.35] material hull_slate }
+instance eng_pyl_lr of cockpit_frame_bar { pos [-2.95, 2.82, -7.15] scale [1.75, 0.76, 2.35] material hull_slate }
+# Vertical strut locking upper & lower thruster nacelles together
+instance eng_vbr_l  of cockpit_frame_bar { pos [ 4.10, 3.87, -7.35] scale [0.76, 1.35, 2.10] }
+instance eng_vbr_r  of cockpit_frame_bar { pos [-4.10, 3.87, -7.35] scale [0.76, 1.35, 2.10] }
+
+# 4 main revolved thruster nacelles
+instance eng_ul of engine_pod { pos [ 4.10, 4.92, -7.35] }
+instance eng_ll of engine_pod { pos [ 4.10, 2.82, -7.35] }
+instance eng_ur of engine_pod { pos [-4.10, 4.92, -7.35] }
+instance eng_lr of engine_pod { pos [-4.10, 2.82, -7.35] }
+
+# Orange armored heat-shield bands (2 rings per nacelle = 8 rings!)
+instance eb_ul_a of engine_orange_band { pos [ 4.10, 4.92, -7.35] }
+instance eb_ul_b of engine_orange_band { pos [ 4.10, 4.92, -6.30] }
+instance eb_ll_a of engine_orange_band { pos [ 4.10, 2.82, -7.35] }
+instance eb_ll_b of engine_orange_band { pos [ 4.10, 2.82, -6.30] }
+instance eb_ur_a of engine_orange_band { pos [-4.10, 4.92, -7.35] }
+instance eb_ur_b of engine_orange_band { pos [-4.10, 4.92, -6.30] }
+instance eb_lr_a of engine_orange_band { pos [-4.10, 2.82, -7.35] }
+instance eb_lr_b of engine_orange_band { pos [-4.10, 2.82, -6.30] }
+
+# Longitudinal beveled cooling strakes / armor ribs around all 4 nacelles (6 radial strakes x 4 = 24!)
+# Upper-left nacelle (+X, upper)
+instance es_ul1 of cockpit_frame_bar { pos [ 4.10, 5.95, -7.25] rot [0deg, 0deg,   0deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ul2 of cockpit_frame_bar { pos [ 5.00, 5.44, -7.25] rot [0deg, 0deg, -60deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ul3 of cockpit_frame_bar { pos [ 5.00, 4.40, -7.25] rot [0deg, 0deg,-120deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ul4 of cockpit_frame_bar { pos [ 4.10, 3.89, -7.25] rot [0deg, 0deg, 180deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ul5 of cockpit_frame_bar { pos [ 3.20, 4.40, -7.25] rot [0deg, 0deg, 120deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ul6 of cockpit_frame_bar { pos [ 3.20, 5.44, -7.25] rot [0deg, 0deg,  60deg] scale [0.22, 0.14, 2.55] material hull_orange }
+# Lower-left nacelle (+X, lower)
+instance es_ll1 of cockpit_frame_bar { pos [ 4.10, 3.85, -7.25] rot [0deg, 0deg,   0deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ll2 of cockpit_frame_bar { pos [ 5.00, 3.34, -7.25] rot [0deg, 0deg, -60deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ll3 of cockpit_frame_bar { pos [ 5.00, 2.30, -7.25] rot [0deg, 0deg,-120deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ll4 of cockpit_frame_bar { pos [ 4.10, 1.79, -7.25] rot [0deg, 0deg, 180deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ll5 of cockpit_frame_bar { pos [ 3.20, 2.30, -7.25] rot [0deg, 0deg, 120deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ll6 of cockpit_frame_bar { pos [ 3.20, 3.34, -7.25] rot [0deg, 0deg,  60deg] scale [0.22, 0.14, 2.55] material hull_orange }
+# Upper-right nacelle (-X, upper)
+instance es_ur1 of cockpit_frame_bar { pos [-4.10, 5.95, -7.25] rot [0deg, 0deg,   0deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ur2 of cockpit_frame_bar { pos [-5.00, 5.44, -7.25] rot [0deg, 0deg,  60deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ur3 of cockpit_frame_bar { pos [-5.00, 4.40, -7.25] rot [0deg, 0deg, 120deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ur4 of cockpit_frame_bar { pos [-4.10, 3.89, -7.25] rot [0deg, 0deg, 180deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ur5 of cockpit_frame_bar { pos [-3.20, 4.40, -7.25] rot [0deg, 0deg,-120deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_ur6 of cockpit_frame_bar { pos [-3.20, 5.44, -7.25] rot [0deg, 0deg, -60deg] scale [0.22, 0.14, 2.55] material hull_orange }
+# Lower-right nacelle (-X, lower)
+instance es_lr1 of cockpit_frame_bar { pos [-4.10, 3.85, -7.25] rot [0deg, 0deg,   0deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_lr2 of cockpit_frame_bar { pos [-5.00, 3.34, -7.25] rot [0deg, 0deg,  60deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_lr3 of cockpit_frame_bar { pos [-5.00, 2.30, -7.25] rot [0deg, 0deg, 120deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_lr4 of cockpit_frame_bar { pos [-4.10, 1.79, -7.25] rot [0deg, 0deg, 180deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_lr5 of cockpit_frame_bar { pos [-3.20, 2.30, -7.25] rot [0deg, 0deg,-120deg] scale [0.22, 0.14, 2.55] material hull_orange }
+instance es_lr6 of cockpit_frame_bar { pos [-3.20, 3.34, -7.25] rot [0deg, 0deg, -60deg] scale [0.22, 0.14, 2.55] material hull_orange }
+
+# Internal intake stator vanes visible inside all 4 flared front thruster ducts (4 vertical louvers each = 16!)
+instance iv_ul1 of cockpit_frame_bar { pos [ 3.74, 4.92, -5.78] scale [0.055, 1.32, 0.36] }
+instance iv_ul2 of cockpit_frame_bar { pos [ 3.98, 4.92, -5.78] scale [0.055, 1.44, 0.36] }
+instance iv_ul3 of cockpit_frame_bar { pos [ 4.22, 4.92, -5.78] scale [0.055, 1.44, 0.36] }
+instance iv_ul4 of cockpit_frame_bar { pos [ 4.46, 4.92, -5.78] scale [0.055, 1.32, 0.36] }
+
+instance iv_ll1 of cockpit_frame_bar { pos [ 3.74, 2.82, -5.78] scale [0.055, 1.32, 0.36] }
+instance iv_ll2 of cockpit_frame_bar { pos [ 3.98, 2.82, -5.78] scale [0.055, 1.44, 0.36] }
+instance iv_ll3 of cockpit_frame_bar { pos [ 4.22, 2.82, -5.78] scale [0.055, 1.44, 0.36] }
+instance iv_ll4 of cockpit_frame_bar { pos [ 4.46, 2.82, -5.78] scale [0.055, 1.32, 0.36] }
+
+instance iv_ur1 of cockpit_frame_bar { pos [-3.74, 4.92, -5.78] scale [0.055, 1.32, 0.36] }
+instance iv_ur2 of cockpit_frame_bar { pos [-3.98, 4.92, -5.78] scale [0.055, 1.44, 0.36] }
+instance iv_ur3 of cockpit_frame_bar { pos [-4.22, 4.92, -5.78] scale [0.055, 1.44, 0.36] }
+instance iv_ur4 of cockpit_frame_bar { pos [-4.46, 4.92, -5.78] scale [0.055, 1.32, 0.36] }
+
+instance iv_lr1 of cockpit_frame_bar { pos [-3.74, 2.82, -5.78] scale [0.055, 1.32, 0.36] }
+instance iv_lr2 of cockpit_frame_bar { pos [-3.98, 2.82, -5.78] scale [0.055, 1.44, 0.36] }
+instance iv_lr3 of cockpit_frame_bar { pos [-4.22, 2.82, -5.78] scale [0.055, 1.44, 0.36] }
+instance iv_lr4 of cockpit_frame_bar { pos [-4.46, 2.82, -5.78] scale [0.055, 1.32, 0.36] }
+
+# ============================================================================
+# 6. TWIN FORWARD ARTICULATED MINING DRILL ARMS, HYDRAULICS & TOOTHED AUGERS
+# ============================================================================
+submesh shoulder_drum {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_sd: revolve profile=pivot_drum axis=x segments=36 angle=360deg
+}
+
+instance sh_drum_l of shoulder_drum { pos [ 2.48, 3.28, 3.35] }
+instance sh_drum_r of shoulder_drum { pos [-2.48, 3.28, 3.35] rot [0deg, 180deg, 0deg] }
+
+# Twin-beam heavy industrial boom: upper & lower beveled orange rails flanking dark recessed structural core
+submesh drill_arm_upper {
+  topology closed
+  material hull_orange
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  v a0 2.28 3.32 3.35
+  v a1 2.90 3.32 3.35
+  v a2 2.90 3.66 3.35
+  v a3 2.28 3.66 3.35
+
+  v b0 2.30 2.24 5.65
+  v b1 2.92 2.24 5.65
+  v b2 2.92 2.58 5.65
+  v b3 2.30 2.58 5.65
+
+  f back  a1 a0 a3 a2
+  f front b0 b1 b2 b3
+  f bot   a0 a1 b1 b0
+  f top   a2 a3 b3 b2
+  f out   a1 a2 b2 b1
+  f inn   a3 a0 b0 b3
+
+  mir_dau: mirror plane=x
+  bev_dau: bevel edges(where(edges, angle > 20deg)) width=0.045 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_dau.faces)
+  face_strength weak   faces(@bev_dau.faces)
+}
+
+submesh drill_arm_lower {
+  topology closed
+  material hull_orange
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  v a0 2.28 2.86 3.35
+  v a1 2.90 2.86 3.35
+  v a2 2.90 3.16 3.35
+  v a3 2.28 3.16 3.35
+
+  v b0 2.30 1.78 5.65
+  v b1 2.92 1.78 5.65
+  v b2 2.92 2.08 5.65
+  v b3 2.30 2.08 5.65
+
+  f back  a1 a0 a3 a2
+  f front b0 b1 b2 b3
+  f bot   a0 a1 b1 b0
+  f top   a2 a3 b3 b2
+  f out   a1 a2 b2 b1
+  f inn   a3 a0 b0 b3
+
+  mir_dal: mirror plane=x
+  bev_dal: bevel edges(where(edges, angle > 20deg)) width=0.045 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_dal.faces)
+  face_strength weak   faces(@bev_dal.faces)
+}
+
+submesh drill_arm_core {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  v a0 2.38 3.04 3.35
+  v a1 2.80 3.04 3.35
+  v a2 2.80 3.44 3.35
+  v a3 2.38 3.44 3.35
+
+  v b0 2.40 1.96 5.65
+  v b1 2.82 1.96 5.65
+  v b2 2.82 2.36 5.65
+  v b3 2.40 2.36 5.65
+
+  f back  a1 a0 a3 a2
+  f front b0 b1 b2 b3
+  f bot   a0 a1 b1 b0
+  f top   a2 a3 b3 b2
+  f out   a1 a2 b2 b1
+  f inn   a3 a0 b0 b3
+
+  mir_dac: mirror plane=x
+  bev_dac: bevel edges(where(edges, angle > 20deg)) width=0.03 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_dac.faces)
+  face_strength weak   faces(@bev_dac.faces)
+}
+
+# Heavy cast C-clamp wrist housing rising proudly around drill gearbox
+submesh drill_wrist {
+  topology closed
+  material hull_orange
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  v a0 2.22 1.72 5.42
+  v a1 2.98 1.72 5.42
+  v a2 2.98 2.82 5.42
+  v a3 2.22 2.82 5.42
+
+  v b0 2.26 1.76 6.08
+  v b1 2.94 1.76 6.08
+  v b2 2.94 2.74 6.08
+  v b3 2.26 2.74 6.08
+
+  f back  a1 a0 a3 a2
+  f front b0 b1 b2 b3
+  f bot   a0 a1 b1 b0
+  f top   a2 a3 b3 b2
+  f out   a1 a2 b2 b1
+  f inn   a3 a0 b0 b3
+
+  mir_dw: mirror plane=x
+  bev_dw: bevel edges(where(edges, angle > 20deg)) width=0.06 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_dw.faces)
+  face_strength weak   faces(@bev_dw.faces)
+}
+
+submesh wrist_hub {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_wh: revolve profile=wrist_hub_prof axis=x segments=28 angle=360deg
+}
+
+instance whub_l of wrist_hub { pos [ 2.60, 2.28, 5.74] }
+instance whub_r of wrist_hub { pos [-2.60, 2.28, 5.74] rot [0deg, 180deg, 0deg] }
+
+# External hydraulic actuator cylinder + gleaming chrome piston rod along each boom!
+submesh boom_hyd_cyl {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_hc: revolve profile=hydraulic_cyl axis=z segments=24 angle=360deg
+}
+
+submesh boom_hyd_rod {
+  topology closed
+  material chrome_rod
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_hr: revolve profile=hydraulic_rod axis=z segments=20 angle=360deg
+}
+
+# Upper outer hydraulic pistons on left & right mining booms (pitched 25deg down along boom)
+instance hyd_cyl_l of boom_hyd_cyl { pos [ 2.96, 3.55, 3.58] rot [25deg, 0deg, 0deg] }
+instance hyd_rod_l of boom_hyd_rod { pos [ 2.96, 3.00, 4.76] rot [25deg, 0deg, 0deg] }
+instance hyd_cyl_r of boom_hyd_cyl { pos [-2.96, 3.55, 3.58] rot [25deg, 0deg, 0deg] }
+instance hyd_rod_r of boom_hyd_rod { pos [-2.96, 3.00, 4.76] rot [25deg, 0deg, 0deg] }
+
+submesh drill_bit {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_db: revolve profile=drill_auger axis=z segments=32 angle=360deg
+}
+
+instance drill_l of drill_bit { pos [ 2.60, 2.08, 5.95] rot [5deg, 0deg, 0deg] }
+instance drill_r of drill_bit { pos [-2.60, 2.08, 5.95] rot [5deg, 0deg, 0deg] }
+
+# Radial tungsten-carbide mining cutter teeth studded around both drill augers (24 lugs!)
+# Left drill teeth (3 stages x 4 radial lugs)
+instance dt_l1a of cockpit_frame_bar { pos [ 2.60, 2.38, 6.26] scale [0.09, 0.14, 0.12] material hull_slate }
+instance dt_l1b of cockpit_frame_bar { pos [ 2.60, 1.76, 6.26] scale [0.09, 0.14, 0.12] material hull_slate }
+instance dt_l1c of cockpit_frame_bar { pos [ 2.91, 2.06, 6.26] scale [0.14, 0.09, 0.12] material hull_slate }
+instance dt_l1d of cockpit_frame_bar { pos [ 2.29, 2.06, 6.26] scale [0.14, 0.09, 0.12] material hull_slate }
+
+instance dt_l2a of cockpit_frame_bar { pos [ 2.78, 2.21, 6.66] rot [0deg, 0deg, 45deg] scale [0.08, 0.12, 0.10] material hull_slate }
+instance dt_l2b of cockpit_frame_bar { pos [ 2.42, 1.85, 6.66] rot [0deg, 0deg, 45deg] scale [0.08, 0.12, 0.10] material hull_slate }
+instance dt_l2c of cockpit_frame_bar { pos [ 2.78, 1.85, 6.66] rot [0deg, 0deg,-45deg] scale [0.08, 0.12, 0.10] material hull_slate }
+instance dt_l2d of cockpit_frame_bar { pos [ 2.42, 2.21, 6.66] rot [0deg, 0deg,-45deg] scale [0.08, 0.12, 0.10] material hull_slate }
+
+instance dt_l3a of cockpit_frame_bar { pos [ 2.60, 2.18, 7.06] scale [0.07, 0.11, 0.09] material hull_slate }
+instance dt_l3b of cockpit_frame_bar { pos [ 2.60, 1.80, 7.06] scale [0.07, 0.11, 0.09] material hull_slate }
+instance dt_l3c of cockpit_frame_bar { pos [ 2.79, 1.99, 7.06] scale [0.11, 0.07, 0.09] material hull_slate }
+instance dt_l3d of cockpit_frame_bar { pos [ 2.41, 1.99, 7.06] scale [0.11, 0.07, 0.09] material hull_slate }
+
+# Right drill teeth
+instance dt_r1a of cockpit_frame_bar { pos [-2.60, 2.38, 6.26] scale [0.09, 0.14, 0.12] material hull_slate }
+instance dt_r1b of cockpit_frame_bar { pos [-2.60, 1.76, 6.26] scale [0.09, 0.14, 0.12] material hull_slate }
+instance dt_r1c of cockpit_frame_bar { pos [-2.91, 2.06, 6.26] scale [0.14, 0.09, 0.12] material hull_slate }
+instance dt_r1d of cockpit_frame_bar { pos [-2.29, 2.06, 6.26] scale [0.14, 0.09, 0.12] material hull_slate }
+
+instance dt_r2a of cockpit_frame_bar { pos [-2.78, 2.21, 6.66] rot [0deg, 0deg,-45deg] scale [0.08, 0.12, 0.10] material hull_slate }
+instance dt_r2b of cockpit_frame_bar { pos [-2.42, 1.85, 6.66] rot [0deg, 0deg,-45deg] scale [0.08, 0.12, 0.10] material hull_slate }
+instance dt_r2c of cockpit_frame_bar { pos [-2.78, 1.85, 6.66] rot [0deg, 0deg, 45deg] scale [0.08, 0.12, 0.10] material hull_slate }
+instance dt_r2d of cockpit_frame_bar { pos [-2.42, 2.21, 6.66] rot [0deg, 0deg, 45deg] scale [0.08, 0.12, 0.10] material hull_slate }
+
+instance dt_r3a of cockpit_frame_bar { pos [-2.60, 2.18, 7.06] scale [0.07, 0.11, 0.09] material hull_slate }
+instance dt_r3b of cockpit_frame_bar { pos [-2.60, 1.80, 7.06] scale [0.07, 0.11, 0.09] material hull_slate }
+instance dt_r3c of cockpit_frame_bar { pos [-2.79, 1.99, 7.06] scale [0.11, 0.07, 0.09] material hull_slate }
+instance dt_r3d of cockpit_frame_bar { pos [-2.41, 1.99, 7.06] scale [0.11, 0.07, 0.09] material hull_slate }
+
+# ============================================================================
+# 7. HEAVY ARTICULATED LANDING GEAR (4 legs + chrome oleo shocks + iconic orange knee shields!)
+# ============================================================================
+submesh gear_skid {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # Wide industrial landing skid footplate resting flat on y = 0.00
+  v f0 -0.46 0.00 -0.78
+  v f1  0.46 0.00 -0.78
+  v f2  0.46 0.00  0.78
+  v f3 -0.46 0.00  0.78
+  v g0 -0.36 0.26 -0.60
+  v g1  0.36 0.26 -0.60
+  v g2  0.36 0.26  0.60
+  v g3 -0.36 0.26  0.60
+
+  f bot   f0 f1 f2 f3
+  f top   g0 g3 g2 g1
+  f fr    f3 f2 g2 g3
+  f bk    f1 f0 g0 g1
+  f rt    f2 f1 g1 g2
+  f lt    f0 f3 g3 g0
+
+  bev_gs: bevel edges(where(edges, angle > 20deg)) width=0.04 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_gs.faces)
+  face_strength weak   faces(@bev_gs.faces)
+}
+
+submesh gear_oleo {
+  topology closed
+  material chrome_rod
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_go: revolve profile=gear_oleo_prof axis=y segments=24 angle=360deg
+}
+
+# Iconic angled armored knee-shield plates on front landing gear (mirrored +X, prominent in reference.png!)
+submesh gear_knee_shield {
+  topology closed
+  material hull_slate
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # Outer angled shield panel sloping outward-downward from hull underside (y=2.05) to knee (y=0.72)
+  v a0 1.88 1.98 -0.68
+  v a1 2.48 1.98 -0.68
+  v a2 2.48 1.98  0.22
+  v a3 1.88 1.98  0.22
+
+  v b0 2.08 0.72 -0.68
+  v b1 2.74 0.72 -0.68
+  v b2 2.74 0.72  0.32
+  v b3 2.08 0.72  0.32
+
+  f top   a0 a3 a2 a1
+  f bot   b0 b1 b2 b3
+  f fr    b3 b2 a2 a3
+  f bk    b1 b0 a0 a1
+  f out   b2 b1 a1 a2
+  f inn   b0 b3 a3 a0
+
+  mir_gks: mirror plane=x
+  bev_gks: bevel edges(where(edges, angle > 20deg)) width=0.045 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_gks.faces)
+  face_strength weak   faces(@bev_gks.faces)
+}
+
+# Orange hazard armor accent strips riveted onto the front landing gear knee shields!
+instance gks_org_l of cockpit_frame_bar { pos [ 2.66, 1.18, -0.18] rot [0deg, 0deg, 11deg] scale [0.10, 0.64, 0.84] material hull_orange }
+instance gks_org_r of cockpit_frame_bar { pos [-2.66, 1.18, -0.18] rot [0deg, 0deg,-11deg] scale [0.10, 0.64, 0.84] material hull_orange }
+
+# Front landing gear assemblies (x = +/- 2.22, z = -0.25)
+instance gskid_fl  of gear_skid         { pos [ 2.22, 0.00, -0.25] }
+instance goleo_fl  of gear_oleo         { pos [ 2.22, 0.24, -0.25] }
+instance gbrac_fl  of cockpit_frame_bar { pos [ 2.00, 1.02, -0.58] rot [ 20deg, 0deg, 12deg] scale [0.16, 1.55, 0.18] }
+instance gskid_fr  of gear_skid         { pos [-2.22, 0.00, -0.25] }
+instance goleo_fr  of gear_oleo         { pos [-2.22, 0.24, -0.25] }
+instance gbrac_fr  of cockpit_frame_bar { pos [-2.00, 1.02, -0.58] rot [ 20deg, 0deg,-12deg] scale [0.16, 1.55, 0.18] }
+
+# Rear landing gear assemblies (x = +/- 2.82, z = -4.45)
+instance gskid_rl  of gear_skid         { pos [ 2.82, 0.00, -4.45] }
+instance goleo_rl  of gear_oleo         { pos [ 2.82, 0.24, -4.45] }
+instance gshd_rl   of cockpit_frame_bar { pos [ 2.82, 1.38, -4.45] scale [0.58, 0.92, 0.72] material hull_slate }
+instance gskid_rr  of gear_skid         { pos [-2.82, 0.00, -4.45] }
+instance goleo_rr  of gear_oleo         { pos [-2.82, 0.24, -4.45] }
+instance gshd_rr   of cockpit_frame_bar { pos [-2.82, 1.38, -4.45] scale [0.58, 0.92, 0.72] material hull_slate }

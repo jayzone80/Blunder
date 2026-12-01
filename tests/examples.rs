@@ -6,12 +6,13 @@ use blunder::info::compute_asset_info;
 use blunder::{load_and_eval, run_check_with_tier};
 
 #[test]
-fn all_four_example_assets_pass_check_meet_budget_and_build_deterministically() {
+fn all_example_assets_pass_check_meet_budget_and_build_deterministically() {
     let examples = [
         ("examples/crate/crate.blu", None),
         ("examples/mug/mug.blu", Some(1i64)), // verify genus 1!
         ("examples/cart/cart.blu", None),
         ("examples/vehicle/vehicle.blu", None),
+        ("examples/mining_ship/mining_ship.blu", None),
     ];
 
     for (path_str, expected_genus) in examples {

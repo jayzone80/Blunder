@@ -4,6 +4,28 @@ An **LLM-first, zero-dependency 3D modeling toolchain** in pure Rust.
 
 Agents hand-author game-ready 3D assets in the plaintext `.blu` DSL, then validate topology and shading, render diagnostic contact sheets with exact ID-buffer visual picking, and export deterministic glTF 2.0 (`.glb` / `.gltf` + `.bin`).
 
+## Showcase: ORION-IX Heavy Asteroid Mining Ship
+
+Hand-authored entirely in [`examples/mining_ship/mining_ship.blu`](examples/mining_ship/mining_ship.blu) with **zero shape primitives**, **zero external Rust crates**, and **zero validation errors** — `46,220` evaluated triangles (`342 KB` deterministic `.glb`, `10.3m × 7.7m × 17.1m`, `production` hero tier):
+
+![ORION-IX Reference vs Blunder Model](examples/mining_ship/compare_side_by_side.png)
+
+| Front 3/4 Hero (`ref_hero`) | Rear 3/4 Hero (`rear_hero`) |
+|---|---|
+| ![Front 3/4 Hero](examples/mining_ship/mining_ship_hero.png) | ![Rear 3/4 Hero](examples/mining_ship/mining_ship_rear_iso.png) |
+
+| Studio Matcap Shading Review | Silhouette Match Overlay |
+|---|---|
+| ![Matcap Shading](examples/mining_ship/mining_ship_matcap.png) | ![Silhouette Match](examples/mining_ship/compare_silhouette.png) |
+
+<details>
+<summary>4-View Orthographic & Isometric Contact Sheet + Wireframe</summary>
+
+![4-View Contact Sheet](examples/mining_ship/mining_ship_sheet.png)
+![Shaded Wireframe](examples/mining_ship/mining_ship_wire.png)
+
+</details>
+
 ## Key Features
 
 - **Zero external crates:** Rust stable (`std` only) — custom `.blu` parser, polygon mesh kernel, Catmull-Clark subdivision with creases, FFD lattice (`linear` & clamped `bspline`), weighted normals, CPU software rasterizer, exact 2D EDT label placement + bitmap font, pure-Rust PNG encoder & RFC 1951 decoder, JSON codec, SHA-256, and glTF 2.0 / GLB serializer.
@@ -44,6 +66,7 @@ cargo build --release
 
 | Asset | Workflow | Renders |
 |---|---|---|
+| [ORION-IX Mining Spaceship](examples/mining_ship/mining_ship.blu) | Reference-driven `production` hero spaceship: faceted cockpit + guard grille, RMF-swept S-bend hydraulic pipe bundles & chin cables, twin hydraulic drill arms, 20-blade louvered radiator & 3-bay cargo pods, quad stacked thrusters, twin-barrel dorsal turret, armored landing gear (`46,220` tris) | [Hero](examples/mining_ship/mining_ship_hero.png) · [Rear 3/4](examples/mining_ship/mining_ship_rear_iso.png) · [Side-by-Side](examples/mining_ship/compare_side_by_side.png) · [Sheet](examples/mining_ship/mining_ship_sheet.png) · [Matcap](examples/mining_ship/mining_ship_matcap.png) · [Wireframe](examples/mining_ship/mining_ship_wire.png) |
 | [Sci-Fi Crate](examples/crate/crate.blu) | Hard-surface bevels + weighted normals (`3,484` tris) | [Sheet](examples/crate/crate_sheet.png) · [Weighted vs. Smooth](examples/crate/weighted_vs_smooth.png) |
 | [Ceramic Mug](examples/mug/mug.blu) | 100% quad **genus-1** cage + Catmull-Clark + creases (`3,776` tris) | [Sheet](examples/mug/mug_sheet.png) · [Cage + Eval](examples/mug/mug_cage_eval.png) |
 | [Utility Cart](examples/cart/cart.blu) | Multi-submesh, mirror, 4 instanced wheels, `open` cargo tray (`4,740` tris) | [Sheet](examples/cart/cart_sheet.png) · [Wireframe](examples/cart/cart_wire.png) |

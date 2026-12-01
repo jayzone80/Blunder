@@ -1,0 +1,22 @@
+{
+  "rear_hero": {
+    "distance": 18.0,
+    "fov_deg": 40.0,
+    "ortho": false,
+    "ortho_half_height": 6.551464216791642,
+    "pitch_deg": 18.0,
+    "screen_offset": [0.0, 0.0],
+    "target": [0.0, 3.2, -1.5],
+    "yaw_deg": -132.0
+  },
+  "ref_hero": {
+    "distance": 18.8,
+    "fov_deg": 43.0,
+    "ortho": false,
+    "ortho_half_height": 7.405516941560918,
+    "pitch_deg": 12.5,
+    "screen_offset": [0.0, 0.0],
+    "target": [0.0, 1.85, -0.4],
+    "yaw_deg": 46.5
+  }
+}
