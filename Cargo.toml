@@ -1,0 +1,11 @@
+[package]
+name = "blunder"
+version = "0.1.0"
+edition = "2024"
+description = "An LLM-first 3D modeling toolchain in pure Rust"
+
+[dependencies]
+
+[dev-dependencies]
+
+[build-dependencies]

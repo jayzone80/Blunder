@@ -1,0 +1,266 @@
+# Production-tier Industrial Utility Cart
+# Demonstrates: multi-submesh assembly, mirror, 4 instanced wheels, swept push-handle,
+# and an explicit `open` submesh (sheet-metal cargo tray with `allow_boundary_loops 1`).
+# Real dimensions: ~1.22m (L) x 0.90m (H) x 0.68m (W), +Y up, faces +Z
+
+asset "utility_cart" {
+  tier production
+  category prop
+}
+
+material frame_yellow {
+  base_color [0.82, 0.62, 0.10]
+  metallic 0.35
+  roughness 0.38
+}
+
+material tray_steel {
+  base_color [0.34, 0.37, 0.41]
+  metallic 0.65
+  roughness 0.35
+}
+
+material rubber_tire {
+  base_color [0.09, 0.09, 0.10]
+  metallic 0.02
+  roughness 0.78
+}
+
+material hub_alloy {
+  base_color [0.68, 0.70, 0.73]
+  metallic 0.85
+  roughness 0.25
+}
+
+# Authored tire + recessed rim + hub profile (revolved around X axis -> 4 instanced wheels)
+profile wheel_prof {
+  p0  [0.000, -0.048]
+  p1  [0.042, -0.048]
+  p2  [0.048, -0.040]
+  p3  [0.072, -0.036]
+  p4  [0.098, -0.026]
+  p5  [0.105, -0.042]
+  p6  [0.138, -0.045]
+  p7  [0.158, -0.036]
+  p8  [0.162, -0.015]
+  p9  [0.162,  0.015]
+  p10 [0.158,  0.036]
+  p11 [0.138,  0.045]
+  p12 [0.105,  0.042]
+  p13 [0.098,  0.026]
+  p14 [0.072,  0.036]
+  p15 [0.048,  0.040]
+  p16 [0.042,  0.048]
+  p17 [0.000,  0.048]
+  closed false
+}
+
+# Authored octagonal grip profile for the swept push-bar handle
+profile tube_oct {
+  p0 [ 0.017,  0.000]
+  p1 [ 0.012,  0.012]
+  p2 [ 0.000,  0.017]
+  p3 [-0.012,  0.012]
+  p4 [-0.017,  0.000]
+  p5 [-0.012, -0.012]
+  p6 [ 0.000, -0.017]
+  p7 [ 0.012, -0.012]
+  closed true
+}
+
+# Ergonomic angled U-shaped push handle at the -Z rear of the cart
+path push_bar_path {
+  t0 [-0.26, 0.34, -0.46]
+  t1 [-0.26, 0.56, -0.51]
+  t2 [-0.26, 0.79, -0.58]
+  t3 [-0.24, 0.87, -0.61]
+  t4 [-0.16, 0.89, -0.62]
+  t5 [ 0.00, 0.89, -0.62]
+  t6 [ 0.16, 0.89, -0.62]
+  t7 [ 0.24, 0.87, -0.61]
+  t8 [ 0.26, 0.79, -0.58]
+  t9 [ 0.26, 0.56, -0.51]
+  t10 [ 0.26, 0.34, -0.46]
+  closed false
+}
+
+# Authored solid axle rod profile
+profile axle_prof {
+  p0 [0.000, -0.34]
+  p1 [0.020, -0.34]
+  p2 [0.020,  0.34]
+  p3 [0.000,  0.34]
+  closed false
+}
+
+# 1. Mirrored main chassis undercarriage (closed submesh, beveled + weighted normals)
+submesh chassis {
+  topology closed
+  material frame_yellow
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # +X half of tapered heavy-duty frame deck with angled front bumper nose
+  v m_fb0  0.00 0.22  0.52
+  v m_bb0  0.00 0.22 -0.48
+  v m_fb1  0.00 0.30  0.56
+  v m_bb1  0.00 0.30 -0.48
+  v m_fb2  0.00 0.34  0.50
+  v m_bb2  0.00 0.34 -0.48
+
+  v r_fb0  0.26 0.22  0.52
+  v r_bb0  0.27 0.22 -0.48
+  v r_fb1  0.29 0.30  0.56
+  v r_bb1  0.30 0.30 -0.48
+  v r_fb2  0.27 0.34  0.50
+  v r_bb2  0.28 0.34 -0.48
+
+  f bot     m_bb0 r_bb0 r_fb0 m_fb0
+  f fr_lo   m_fb0 r_fb0 r_fb1 m_fb1
+  f fr_hi   m_fb1 r_fb1 r_fb2 m_fb2
+  f top     m_fb2 r_fb2 r_bb2 m_bb2
+  f bk_lo   r_bb0 m_bb0 m_bb1 r_bb1
+  f bk_hi   r_bb1 m_bb1 m_bb2 r_bb2
+  f sd_lo   r_fb0 r_bb0 r_bb1 r_fb1
+  f sd_hi   r_fb1 r_bb1 r_bb2 r_fb2
+
+  mir_x: mirror plane=x
+
+  # Structural deck cross-ribs and recessed center service well
+  ins_top: inset faces([top, mir_x.m.top]) amount=0.045 mode=region
+  move faces(@ins_top.inner) along=normal dist=-0.018 mode=average
+  cut_z: loop_cut edges(sd_lo.e0) cuts=3
+
+  bev_ch: bevel edges(where(edges, angle > 22deg)) width=0.008 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_ch.faces)
+  face_strength weak   faces(@bev_ch.faces)
+}
+
+# 2. Open-bottom double-walled sheet-metal cargo tray (`topology open`, single bottom seam loop!)
+#    Has real wall thickness (outer flared walls, rolled top lip, inner walls, and inner floor)
+#    so it renders solidly from every angle including top/iso while remaining an `open` submesh.
+submesh cargo_tray {
+  topology open
+  allow_boundary_loops 1
+  material tray_steel
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 50deg
+  }
+
+  # Outer shell bottom edge (y=0.340 — rests flush on chassis, forms the single open boundary loop)
+  v m_fb0  0.00 0.340  0.460
+  v m_bb0  0.00 0.340 -0.450
+  v r_fb0  0.25 0.340  0.460
+  v r_bb0  0.25 0.340 -0.450
+
+  # Outer mid-wall flare (y=0.470)
+  v m_fb1  0.00 0.470  0.520
+  v m_bb1  0.00 0.470 -0.470
+  v r_fb1  0.30 0.470  0.520
+  v r_bb1  0.30 0.470 -0.470
+
+  # Outer upper wall (y=0.595)
+  v m_fb2  0.00 0.595  0.560
+  v m_bb2  0.00 0.595 -0.485
+  v r_fb2  0.33 0.595  0.560
+  v r_bb2  0.33 0.595 -0.485
+
+  # Rolled top lip outer-top (y=0.612)
+  v m_fb3  0.00 0.612  0.585
+  v m_bb3  0.00 0.612 -0.510
+  v r_fb3  0.355 0.612  0.585
+  v r_bb3  0.355 0.612 -0.510
+
+  # Inner top rim (y=0.612, 2.5cm rolled lip width)
+  v mi_fb3 0.00 0.612  0.538
+  v mi_bb3 0.00 0.612 -0.468
+  v ri_fb3 0.312 0.612  0.538
+  v ri_bb3 0.312 0.612 -0.468
+
+  # Inner floor perimeter (y=0.365)
+  v mi_fb0 0.00 0.365  0.440
+  v mi_bb0 0.00 0.365 -0.432
+  v ri_fb0 0.235 0.365  0.440
+  v ri_bb0 0.235 0.365 -0.432
+
+  # Outer walls (CCW facing outside)
+  f w_fr0  m_fb0 r_fb0 r_fb1 m_fb1
+  f w_fr1  m_fb1 r_fb1 r_fb2 m_fb2
+  f w_fr2  m_fb2 r_fb2 r_fb3 m_fb3
+
+  f w_sd0  r_fb0 r_bb0 r_bb1 r_fb1
+  f w_sd1  r_fb1 r_bb1 r_bb2 r_fb2
+  f w_sd2  r_fb2 r_bb2 r_bb3 r_fb3
+
+  f w_bk0  r_bb0 m_bb0 m_bb1 r_bb1
+  f w_bk1  r_bb1 m_bb1 m_bb2 r_bb2
+  f w_bk2  r_bb2 m_bb2 m_bb3 r_bb3
+
+  # Top rolled lip (CCW facing +Y upward)
+  f lip_fr m_fb3 r_fb3 ri_fb3 mi_fb3
+  f lip_sd r_fb3 r_bb3 ri_bb3 ri_fb3
+  f lip_bk r_bb3 m_bb3 mi_bb3 ri_bb3
+
+  # Inner walls (CCW facing inward into the cargo bed)
+  f in_fr  mi_fb3 ri_fb3 ri_fb0 mi_fb0
+  f in_sd  ri_fb3 ri_bb3 ri_bb0 ri_fb0
+  f in_bk  ri_bb3 mi_bb3 mi_bb0 ri_bb0
+
+  # Inner floor (CCW facing +Y upward into the cargo bed)
+  f in_flr mi_fb0 ri_fb0 ri_bb0 mi_bb0
+
+  mir_t: mirror plane=x
+
+  # Stiffening side corrugations via loop cuts + bevels
+  cut_len: loop_cut edges(w_sd0.e0) cuts=3
+  bev_t: bevel edges(where(edges, angle > 20deg)) width=0.007 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_t.faces)
+  face_strength weak   faces(@bev_t.faces)
+}
+
+# 3. Swept ergonomic U-shaped push handle bar
+submesh push_handle {
+  topology closed
+  material frame_yellow
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 60deg
+  }
+  sw_p: sweep profile=tube_oct path=push_bar_path frame=rmf cap=true
+}
+
+# 4. Front & rear solid steel axles (instanced x2)
+submesh axle {
+  topology closed
+  material hub_alloy
+  shading {
+    normals smooth
+  }
+  rev_a: revolve profile=axle_prof axis=x segments=16 angle=360deg
+}
+
+instance axle_front of axle { pos [0.0, 0.162,  0.34] }
+instance axle_rear  of axle { pos [0.0, 0.162, -0.32] }
+
+# 5. Detailed revolved wheel template -> 4 instanced wheels!
+submesh wheel {
+  topology closed
+  material rubber_tire
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 48deg
+  }
+  rev_w: revolve profile=wheel_prof axis=x segments=28 angle=360deg
+}
+
+instance wheel_fl of wheel { pos [-0.34, 0.162,  0.34] }
+instance wheel_fr of wheel { pos [ 0.34, 0.162,  0.34] }
+instance wheel_rl of wheel { pos [-0.34, 0.162, -0.32] }
+instance wheel_rr of wheel { pos [ 0.34, 0.162, -0.32] }

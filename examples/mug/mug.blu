@@ -1,0 +1,277 @@
+# Production-tier Ceramic Mug — 100% All-Quad, Genus 1, Catmull-Clark Subdivision + Creases
+# Real dimensions: ~0.128m (W incl. handle) x 0.104m (H) x 0.090m (D), +Y up
+# Topology: single watertight closed submesh, 100% quad cage (even bottom & floor caps!), genus = 1
+
+asset "ceramic_mug" {
+  tier production
+  category prop
+}
+
+material glazed_ceramic {
+  base_color [0.82, 0.77, 0.70]
+  metallic 0.02
+  roughness 0.22
+}
+
+submesh mug {
+  topology closed
+  material glazed_ceramic
+  shading {
+    normals smooth
+  }
+
+  # 8 circumferential stations at theta = -22.5, 22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5 deg
+  # (c = 0.92388, s = 0.38268). Sector 0->1 faces +X symmetrically across Z=0.
+
+  # Bottom center & outer foot ring (y=0.000, r=0.034)
+  v bc  0.0000 0.000 0.0000
+  v f0_0  0.0314 0.000 -0.0130
+  v f0_1  0.0314 0.000  0.0130
+  v f0_2  0.0130 0.000  0.0314
+  v f0_3 -0.0130 0.000  0.0314
+  v f0_4 -0.0314 0.000  0.0130
+  v f0_5 -0.0314 0.000 -0.0130
+  v f0_6 -0.0130 0.000 -0.0314
+  v f0_7  0.0130 0.000 -0.0314
+
+  # Foot ring shoulder (y=0.007, r=0.0385)
+  v f1_0  0.0356 0.007 -0.0147
+  v f1_1  0.0356 0.007  0.0147
+  v f1_2  0.0147 0.007  0.0356
+  v f1_3 -0.0147 0.007  0.0356
+  v f1_4 -0.0356 0.007  0.0147
+  v f1_5 -0.0356 0.007 -0.0147
+  v f1_6 -0.0147 0.007 -0.0356
+  v f1_7  0.0147 0.007 -0.0356
+
+  # Lower handle window bottom (y=0.022, r=0.0425)
+  v w0_0  0.0393 0.022 -0.0163
+  v w0_1  0.0393 0.022  0.0163
+  v w0_2  0.0163 0.022  0.0393
+  v w0_3 -0.0163 0.022  0.0393
+  v w0_4 -0.0393 0.022  0.0163
+  v w0_5 -0.0393 0.022 -0.0163
+  v w0_6 -0.0163 0.022 -0.0393
+  v w0_7  0.0163 0.022 -0.0393
+
+  # Lower handle window top (y=0.037, r=0.0435)
+  v w1_0  0.0402 0.037 -0.0166
+  v w1_1  0.0402 0.037  0.0166
+  v w1_2  0.0166 0.037  0.0402
+  v w1_3 -0.0166 0.037  0.0402
+  v w1_4 -0.0402 0.037  0.0166
+  v w1_5 -0.0402 0.037 -0.0166
+  v w1_6 -0.0166 0.037 -0.0402
+  v w1_7  0.0166 0.037 -0.0402
+
+  # Upper handle window bottom (y=0.068, r=0.0440)
+  v w2_0  0.0407 0.068 -0.0168
+  v w2_1  0.0407 0.068  0.0168
+  v w2_2  0.0168 0.068  0.0407
+  v w2_3 -0.0168 0.068  0.0407
+  v w2_4 -0.0407 0.068  0.0168
+  v w2_5 -0.0407 0.068 -0.0168
+  v w2_6 -0.0168 0.068 -0.0407
+  v w2_7  0.0168 0.068 -0.0407
+
+  # Upper handle window top (y=0.084, r=0.0445)
+  v w3_0  0.0411 0.084 -0.0170
+  v w3_1  0.0411 0.084  0.0170
+  v w3_2  0.0170 0.084  0.0411
+  v w3_3 -0.0170 0.084  0.0411
+  v w3_4 -0.0411 0.084  0.0170
+  v w3_5 -0.0411 0.084 -0.0170
+  v w3_6 -0.0170 0.084 -0.0411
+  v w3_7  0.0170 0.084 -0.0411
+
+  # Outer flared lip (y=0.100, r=0.0455)
+  v ro_0  0.0420 0.100 -0.0174
+  v ro_1  0.0420 0.100  0.0174
+  v ro_2  0.0174 0.100  0.0420
+  v ro_3 -0.0174 0.100  0.0420
+  v ro_4 -0.0420 0.100  0.0174
+  v ro_5 -0.0420 0.100 -0.0174
+  v ro_6 -0.0174 0.100 -0.0420
+  v ro_7  0.0174 0.100 -0.0420
+
+  # Rounded top rim (y=0.104, r=0.0420)
+  v rt_0  0.0388 0.104 -0.0161
+  v rt_1  0.0388 0.104  0.0161
+  v rt_2  0.0161 0.104  0.0388
+  v rt_3 -0.0161 0.104  0.0388
+  v rt_4 -0.0388 0.104  0.0161
+  v rt_5 -0.0388 0.104 -0.0161
+  v rt_6 -0.0161 0.104 -0.0388
+  v rt_7  0.0161 0.104 -0.0388
+
+  # Inner lip (y=0.099, r=0.0380)
+  v ri_0  0.0351 0.099 -0.0145
+  v ri_1  0.0351 0.099  0.0145
+  v ri_2  0.0145 0.099  0.0351
+  v ri_3 -0.0145 0.099  0.0351
+  v ri_4 -0.0351 0.099  0.0145
+  v ri_5 -0.0351 0.099 -0.0145
+  v ri_6 -0.0145 0.099 -0.0351
+  v ri_7  0.0145 0.099 -0.0351
+
+  # Inner mid wall (y=0.052, r=0.0365)
+  v im_0  0.0337 0.052 -0.0140
+  v im_1  0.0337 0.052  0.0140
+  v im_2  0.0140 0.052  0.0337
+  v im_3 -0.0140 0.052  0.0337
+  v im_4 -0.0337 0.052  0.0140
+  v im_5 -0.0337 0.052 -0.0140
+  v im_6 -0.0140 0.052 -0.0337
+  v im_7  0.0140 0.052 -0.0337
+
+  # Inner floor ring (y=0.012, r=0.0325) & center
+  v ib_0  0.0300 0.012 -0.0124
+  v ib_1  0.0300 0.012  0.0124
+  v ib_2  0.0124 0.012  0.0300
+  v ib_3 -0.0124 0.012  0.0300
+  v ib_4 -0.0300 0.012  0.0124
+  v ib_5 -0.0300 0.012 -0.0124
+  v ib_6 -0.0124 0.012 -0.0300
+  v ib_7  0.0124 0.012 -0.0300
+  v ic    0.0000 0.010  0.0000
+
+  # 4-quad outer bottom cap (normal -Y, zero poles!)
+  # Note: theta increases CCW viewed from +Y (k=0 at +X,-Z -> k=1 at +X,+Z -> k=2 at +Z,+X).
+  # Wait: in right-handed +Y up, +X to +Z is CLOCKWISE viewed from +Y!
+  # Check: cross(v0(+X,-Z), v1(+X,+Z)) = (+X,-Z)x(+X,+Z) = (0, -2*x*z, 0) -> -Y!
+  # So going k=0 -> k=1 -> k=2 winds -Y (downward outward on bottom!).
+  f bot0 bc f0_0 f0_1 f0_2
+  f bot1 bc f0_2 f0_3 f0_4
+  f bot2 bc f0_4 f0_5 f0_6
+  f bot3 bc f0_6 f0_7 f0_0
+
+  # Outer foot band f0 -> f1 (outward CCW = f0_{k+1}, f0_k, f1_k, f1_{k+1})
+  # Check k=0: f0_1(+X,+Z) -> f0_0(+X,-Z) is -Z; f0_0 -> f1_0 is +Y; cross(-Z, +Y) = +X! Outward!
+  f ft_0 f0_1 f0_0 f1_0 f1_1
+  f ft_1 f0_2 f0_1 f1_1 f1_2
+  f ft_2 f0_3 f0_2 f1_2 f1_3
+  f ft_3 f0_4 f0_3 f1_3 f1_4
+  f ft_4 f0_5 f0_4 f1_4 f1_5
+  f ft_5 f0_6 f0_5 f1_5 f1_6
+  f ft_6 f0_7 f0_6 f1_6 f1_7
+  f ft_7 f0_0 f0_7 f1_7 f1_0
+
+  # Lower skirt f1 -> w0
+  f lo_0 f1_1 f1_0 w0_0 w0_1
+  f lo_1 f1_2 f1_1 w0_1 w0_2
+  f lo_2 f1_3 f1_2 w0_2 w0_3
+  f lo_3 f1_4 f1_3 w0_3 w0_4
+  f lo_4 f1_5 f1_4 w0_4 w0_5
+  f lo_5 f1_6 f1_5 w0_5 w0_6
+  f lo_6 f1_7 f1_6 w0_6 w0_7
+  f lo_7 f1_0 f1_7 w0_7 w0_0
+
+  # Lower handle band w0 -> w1 (OMIT sector 0: open 4-edge loop for lower handle root!)
+  f hb_1 w0_2 w0_1 w1_1 w1_2
+  f hb_2 w0_3 w0_2 w1_2 w1_3
+  f hb_3 w0_4 w0_3 w1_3 w1_4
+  f hb_4 w0_5 w0_4 w1_4 w1_5
+  f hb_5 w0_6 w0_5 w1_5 w1_6
+  f hb_6 w0_7 w0_6 w1_6 w1_7
+  f hb_7 w0_0 w0_7 w1_7 w1_0
+
+  # Mid wall band w1 -> w2 (complete ring)
+  f md_0 w1_1 w1_0 w2_0 w2_1
+  f md_1 w1_2 w1_1 w2_1 w2_2
+  f md_2 w1_3 w1_2 w2_2 w2_3
+  f md_3 w1_4 w1_3 w2_3 w2_4
+  f md_4 w1_5 w1_4 w2_4 w2_5
+  f md_5 w1_6 w1_5 w2_5 w2_6
+  f md_6 w1_7 w1_6 w2_6 w2_7
+  f md_7 w1_0 w1_7 w2_7 w2_0
+
+  # Upper handle band w2 -> w3 (OMIT sector 0: open 4-edge loop for upper handle root!)
+  f ht_1 w2_2 w2_1 w3_1 w3_2
+  f ht_2 w2_3 w2_2 w3_2 w3_3
+  f ht_3 w2_4 w2_3 w3_3 w3_4
+  f ht_4 w2_5 w2_4 w3_4 w3_5
+  f ht_5 w2_6 w2_5 w3_5 w3_6
+  f ht_6 w2_7 w2_6 w3_6 w3_7
+  f ht_7 w2_0 w2_7 w3_7 w3_0
+
+  # Upper wall w3 -> ro
+  f up_0 w3_1 w3_0 ro_0 ro_1
+  f up_1 w3_2 w3_1 ro_1 ro_2
+  f up_2 w3_3 w3_2 ro_2 ro_3
+  f up_3 w3_4 w3_3 ro_3 ro_4
+  f up_4 w3_5 w3_4 ro_4 ro_5
+  f up_5 w3_6 w3_5 ro_5 ro_6
+  f up_6 w3_7 w3_6 ro_6 ro_7
+  f up_7 w3_0 w3_7 ro_7 ro_0
+
+  # Lip outer -> top rim (ro -> rt)
+  f lp_0 ro_1 ro_0 rt_0 rt_1
+  f lp_1 ro_2 ro_1 rt_1 rt_2
+  f lp_2 ro_3 ro_2 rt_2 rt_3
+  f lp_3 ro_4 ro_3 rt_3 rt_4
+  f lp_4 ro_5 ro_4 rt_4 rt_5
+  f lp_5 ro_6 ro_5 rt_5 rt_6
+  f lp_6 ro_7 ro_6 rt_6 rt_7
+  f lp_7 ro_0 ro_7 rt_7 rt_0
+
+  # Lip top rim -> inner lip (rt -> ri)
+  f li_0 rt_1 rt_0 ri_0 ri_1
+  f li_1 rt_2 rt_1 ri_1 ri_2
+  f li_2 rt_3 rt_2 ri_2 ri_3
+  f li_3 rt_4 rt_3 ri_3 ri_4
+  f li_4 rt_5 rt_4 ri_4 ri_5
+  f li_5 rt_6 rt_5 ri_5 ri_6
+  f li_6 rt_7 rt_6 ri_6 ri_7
+  f li_7 rt_0 rt_7 ri_7 ri_0
+
+  # Inner upper wall (ri -> im)
+  f iu_0 ri_1 ri_0 im_0 im_1
+  f iu_1 ri_2 ri_1 im_1 im_2
+  f iu_2 ri_3 ri_2 im_2 im_3
+  f iu_3 ri_4 ri_3 im_3 im_4
+  f iu_4 ri_5 ri_4 im_4 im_5
+  f iu_5 ri_6 ri_5 im_5 im_6
+  f iu_6 ri_7 ri_6 im_6 im_7
+  f iu_7 ri_0 ri_7 im_7 im_0
+
+  # Inner lower wall (im -> ib)
+  f il_0 im_1 im_0 ib_0 ib_1
+  f il_1 im_2 im_1 ib_1 ib_2
+  f il_2 im_3 im_2 ib_2 ib_3
+  f il_3 im_4 im_3 ib_3 ib_4
+  f il_4 im_5 im_4 ib_4 ib_5
+  f il_5 im_6 im_5 ib_5 ib_6
+  f il_6 im_7 im_6 ib_6 ib_7
+  f il_7 im_0 im_7 ib_7 ib_0
+
+  # 4-quad inner floor cap (normal +Y upward into the mug!)
+  f flr0 ic ib_2 ib_1 ib_0
+  f flr1 ic ib_4 ib_3 ib_2
+  f flr2 ic ib_6 ib_5 ib_4
+  f flr3 ic ib_0 ib_7 ib_6
+
+  # Extrude upper & lower handle roots outward in +X and taper into ergonomic oval cross-sections
+  ext_ht1: extrude edges(loop(edge(w2_0, w2_1))) dist=0.016 dir=[1.0, 0.14, 0.0]
+  scale edges(@ext_ht1.rim) factor=[1.0, 0.72, 0.42] pivot=center
+
+  ext_hb1: extrude edges(loop(edge(w0_0, w0_1))) dist=0.016 dir=[1.0, -0.10, 0.0]
+  scale edges(@ext_hb1.rim) factor=[1.0, 0.72, 0.42] pivot=center
+
+  ext_ht2: extrude edges(@ext_ht1.rim) dist=0.018 dir=[1.0, 0.02, 0.0]
+  rotate edges(@ext_ht2.rim) axis=z angle=-38deg pivot=center
+
+  ext_hb2: extrude edges(@ext_hb1.rim) dist=0.018 dir=[1.0, -0.04, 0.0]
+  rotate edges(@ext_hb2.rim) axis=z angle=32deg pivot=center
+
+  # Bridge the upper & lower handle stems into a continuous watertight genus-1 ceramic handle!
+  br_h: bridge edges(@ext_ht2.rim) edges(@ext_hb2.rim) segments=4 interp=smooth
+
+  # Sculpt the handle arch smoothly outward in +X using proportional editing
+  move edges(@br_h.loops) delta=[0.011, 0.0, 0.0] falloff=(radius=0.028, curve=sphere, connected=true)
+
+  # Semi-sharp crease on the ceramic foot ring so it stays crisp after Catmull-Clark subdivision
+  crease edges(where(edges, in_box=[[-0.05, 0.005, -0.05], [0.05, 0.009, 0.05]])) weight=0.65
+
+  # Catmull-Clark subdivision (2 levels -> ~3,500+ smooth tris, 100% quads, exact genus 1)
+  sub: subdivide levels=2
+}

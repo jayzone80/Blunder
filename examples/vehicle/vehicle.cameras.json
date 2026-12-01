@@ -1,0 +1,12 @@
+{
+  "ref_side": {
+    "distance": 4.8937,
+    "fov_deg": 45.0,
+    "ortho": true,
+    "ortho_half_height": 2.027036910185215,
+    "pitch_deg": 0.0,
+    "screen_offset": [0.0, 0.0],
+    "target": [0.0, 0.9797, 0.0],
+    "yaw_deg": 90.0
+  }
+}

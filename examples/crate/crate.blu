@@ -1,0 +1,326 @@
+# Production-tier Hard-Surface Sci-Fi Supply Crate
+# Real dimensions: ~0.84m (W) x 0.46m (H) x 0.56m (D), +Y up, faces +Z
+# Workflow: chamfered primary hull + recessed bays + multi-segment bevels + weighted normals
+
+asset "scifi_crate" {
+  tier production
+  category prop
+}
+
+material hull_olive {
+  base_color [0.22, 0.25, 0.23]
+  metallic 0.35
+  roughness 0.42
+}
+
+material armor_dark {
+  base_color [0.11, 0.13, 0.15]
+  metallic 0.55
+  roughness 0.36
+}
+
+material latch_amber {
+  base_color [0.76, 0.48, 0.12]
+  metallic 0.65
+  roughness 0.30
+}
+
+material steel_bright {
+  base_color [0.58, 0.62, 0.66]
+  metallic 0.85
+  roughness 0.28
+}
+
+# Authored octagonal bar profile for side carry handles
+profile handle_bar {
+  p0 [ 0.014,  0.000]
+  p1 [ 0.010,  0.010]
+  p2 [ 0.000,  0.014]
+  p3 [-0.010,  0.010]
+  p4 [-0.014,  0.000]
+  p5 [-0.010, -0.010]
+  p6 [ 0.000, -0.014]
+  p7 [ 0.010, -0.010]
+  closed true
+}
+
+# Curved ergonomic carry handle path on +X end of crate
+path handle_loop {
+  t0 [0.405, 0.220, -0.100]
+  t1 [0.455, 0.220, -0.095]
+  t2 [0.472, 0.220, -0.065]
+  t3 [0.475, 0.220,  0.000]
+  t4 [0.472, 0.220,  0.065]
+  t5 [0.455, 0.220,  0.095]
+  t6 [0.405, 0.220,  0.100]
+  closed false
+}
+
+# Authored flange hex-bolt profile for revolve
+profile hex_bolt {
+  p0 [0.000, 0.000]
+  p1 [0.014, 0.000]
+  p2 [0.014, 0.004]
+  p3 [0.010, 0.005]
+  p4 [0.010, 0.012]
+  p5 [0.007, 0.014]
+  p6 [0.000, 0.014]
+  closed false
+}
+
+# Primary armored crate body (+X half modeled with sloped lower skirt & chamfered vertical corners)
+submesh hull {
+  topology closed
+  material hull_olive
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 50deg
+  }
+
+  # 3 height tiers: bottom skirt (y=0.00), lower beltline (y=0.08), upper shoulder (y=0.36), lid rim (y=0.40)
+  # Symmetry plane (x=0.0):
+  v m_fb0  0.00  0.00  0.24
+  v m_bb0  0.00  0.00 -0.24
+  v m_fb1  0.00  0.08  0.28
+  v m_bb1  0.00  0.08 -0.28
+  v m_fb2  0.00  0.36  0.28
+  v m_bb2  0.00  0.36 -0.28
+  v m_fb3  0.00  0.40  0.24
+  v m_bb3  0.00  0.40 -0.24
+
+  # Front-chamfer inner seam (x=0.35):
+  v f_b0   0.35  0.00  0.24
+  v b_b0   0.35  0.00 -0.24
+  v f_b1   0.37  0.08  0.28
+  v b_b1   0.37  0.08 -0.28
+  v f_b2   0.37  0.36  0.28
+  v b_b2   0.37  0.36 -0.28
+  v f_b3   0.35  0.40  0.24
+  v b_b3   0.35  0.40 -0.24
+
+  # Outer chamfered +X end face (x=0.42 at beltline, tapered at bottom & top):
+  v s_fb0  0.39  0.00  0.19
+  v s_bb0  0.39  0.00 -0.19
+  v s_fb1  0.42  0.08  0.22
+  v s_bb1  0.42  0.08 -0.22
+  v s_fb2  0.42  0.36  0.22
+  v s_bb2  0.42  0.36 -0.22
+  v s_fb3  0.39  0.40  0.19
+  v s_bb3  0.39  0.40 -0.19
+
+  # Bottom faces (normal -Y)
+  f bot_mid   m_bb0 b_b0  f_b0  m_fb0
+  f bot_side  b_b0  s_bb0 s_fb0 f_b0
+
+  # Lower sloped skirt (y=0.00 -> 0.08)
+  f sk_front  m_fb0 f_b0  f_b1  m_fb1
+  f sk_fc     f_b0  s_fb0 s_fb1 f_b1
+  f sk_side   s_fb0 s_bb0 s_bb1 s_fb1
+  f sk_bc     s_bb0 b_b0  b_b1  s_bb1
+  f sk_back   b_b0  m_bb0 m_bb1 b_b1
+
+  # Main armored wall band (y=0.08 -> 0.36)
+  f wl_front  m_fb1 f_b1  f_b2  m_fb2
+  f wl_fc     f_b1  s_fb1 s_fb2 f_b2
+  f wl_side   s_fb1 s_bb1 s_bb2 s_fb2
+  f wl_bc     s_bb1 b_b1  b_b2  s_bb2
+  f wl_back   b_b1  m_bb1 m_bb2 b_b2
+
+  # Upper chamfer shoulder (y=0.36 -> 0.40)
+  f sh_front  m_fb2 f_b2  f_b3  m_fb3
+  f sh_fc     f_b2  s_fb2 s_fb3 f_b3
+  f sh_side   s_fb2 s_bb2 s_bb3 s_fb3
+  f sh_bc     s_bb2 b_b2  b_b3  s_bb3
+  f sh_back   b_b2  m_bb2 m_bb3 b_b3
+
+  # Top lid faces (normal +Y)
+  f top_mid   m_fb3 f_b3  b_b3  m_bb3
+  f top_side  f_b3  s_fb3 s_bb3 b_b3
+
+  # Mirror across X=0 to form a clean watertight hull
+  mir_x: mirror plane=x
+
+  # Recessed armored display/info bays on front & back walls
+  ins_front: inset faces([wl_front, mir_x.m.wl_front]) amount=0.040 mode=region
+  move faces(@ins_front.inner) along=normal dist=-0.024 mode=average
+
+  ins_back: inset faces([wl_back, mir_x.m.wl_back]) amount=0.040 mode=region
+  move faces(@ins_back.inner) along=normal dist=-0.024 mode=average
+
+  # Recessed handle pockets on left & right ends
+  ins_sides: inset faces([wl_side, mir_x.m.wl_side]) amount=0.036 mode=individual
+  move faces(@ins_sides.inner) along=normal dist=-0.018 mode=individual
+
+  # Raised armored lid deck with recessed center trough
+  ext_lid: extrude faces([top_mid, mir_x.m.top_mid]) dist=0.042 mode=region
+  scale faces(@ext_lid.caps) factor=[0.93, 1.0, 0.86] pivot=center
+  ins_lid: inset faces(@ext_lid.caps) amount=0.045 mode=region
+  move faces(@ins_lid.inner) along=normal dist=-0.022 mode=average
+
+  # Add symmetric structural stiffening ribs across the lid recess via loop cuts + extrude
+  cut_lid_r: loop_cut edges(ins_lid.inner.ext_lid.cap.top_mid.e0) cuts=2
+  cut_lid_l: loop_cut edges(ins_lid.inner.ext_lid.cap.mir_x.m.top_mid.e0) cuts=2
+  ext_rib: extrude faces([cut_lid_r.ins_lid.inner.ext_lid.cap.top_mid.p1, cut_lid_l.ins_lid.inner.ext_lid.cap.mir_x.m.top_mid.p1]) dist=0.018 mode=individual
+
+  # 2-segment circular bevel on all crisp exterior & recess edges for clean specular highlights
+  bev_hull: bevel edges(where(edges, angle > 22deg)) width=0.0055 segments=2 profile=0.5
+
+  # Weighted normals face strength: flat panels stay razor-flat, bevels absorb the gradient
+  face_strength strong faces(all) - faces(@bev_hull.faces)
+  face_strength weak   faces(@bev_hull.faces)
+}
+
+# Reinforced corner bumper protector (authored once, instanced at all 4 corners)
+submesh corner_bumper {
+  topology closed
+  material armor_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 50deg
+  }
+
+  # Sloped wrap-around corner bracket positioned around (+0.39, 0.08..0.36, +0.25)
+  v a0  0.345 0.085 0.288
+  v a1  0.405 0.085 0.288
+  v a2  0.432 0.085 0.235
+  v a3  0.432 0.085 0.185
+  v a4  0.392 0.085 0.185
+  v a5  0.345 0.085 0.245
+
+  v b0  0.345 0.355 0.288
+  v b1  0.405 0.355 0.288
+  v b2  0.432 0.355 0.235
+  v b3  0.432 0.355 0.185
+  v b4  0.392 0.355 0.185
+  v b5  0.345 0.355 0.245
+
+  # Split L-bracket cleanly into 2 quads on top and bottom (zero n-gons)
+  f bot0 a0 a5 a2 a1
+  f bot1 a5 a4 a3 a2
+  f top0 b0 b1 b2 b5
+  f top1 b5 b2 b3 b4
+  f w0   a0 a1 b1 b0
+  f w1   a1 a2 b2 b1
+  f w2   a2 a3 b3 b2
+  f w3   a3 a4 b4 b3
+  f w4   a4 a5 b5 b4
+  f w5   a5 a0 b0 b5
+
+  cut_b: loop_cut edges(w0.e1) cuts=2
+  bev_b: bevel edges(where(edges, angle > 25deg)) width=0.005 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_b.faces)
+  face_strength weak   faces(@bev_b.faces)
+}
+
+instance bumper_fr of corner_bumper {
+  pos [0.0, 0.0, 0.0]
+}
+instance bumper_fl of corner_bumper {
+  pos [0.0, 0.0, 0.0]
+  scale [-1.0, 1.0, 1.0]
+}
+instance bumper_br of corner_bumper {
+  pos [0.0, 0.0, 0.0]
+  scale [1.0, 1.0, -1.0]
+}
+instance bumper_bl of corner_bumper {
+  pos [0.0, 0.0, 0.0]
+  rot [0deg, 180deg, 0deg]
+}
+
+# Heavy-duty front/rear lid latches (authored once, instanced x4)
+submesh latch {
+  topology closed
+  material latch_amber
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 50deg
+  }
+
+  v b0 -0.028 0.000 -0.014
+  v b1  0.028 0.000 -0.014
+  v b2  0.028 0.000  0.016
+  v b3 -0.028 0.000  0.016
+  v m0 -0.028 0.065 -0.014
+  v m1  0.028 0.065 -0.014
+  v m2  0.028 0.065  0.024
+  v m3 -0.028 0.065  0.024
+  v t0 -0.024 0.125 -0.014
+  v t1  0.024 0.125 -0.014
+  v t2  0.024 0.125  0.012
+  v t3 -0.024 0.125  0.012
+
+  f bot   b0 b1 b2 b3
+  f top   t0 t3 t2 t1
+  f fr_lo b3 b2 m2 m3
+  f fr_hi m3 m2 t2 t3
+  f bk_lo b1 b0 m0 m1
+  f bk_hi m1 m0 t0 t1
+  f rt_lo b2 b1 m1 m2
+  f rt_hi m2 m1 t1 t2
+  f lt_lo b0 b3 m3 m0
+  f lt_hi m0 m3 t3 t0
+
+  bev_l: bevel edges(where(edges, angle > 20deg)) width=0.004 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_l.faces)
+  face_strength weak   faces(@bev_l.faces)
+}
+
+instance latch_fl of latch {
+  pos [-0.20, 0.28, 0.285]
+}
+instance latch_fr of latch {
+  pos [ 0.20, 0.28, 0.285]
+}
+instance latch_bl of latch {
+  pos [-0.20, 0.28, -0.285]
+  rot [0deg, 180deg, 0deg]
+}
+instance latch_br of latch {
+  pos [ 0.20, 0.28, -0.285]
+  rot [0deg, 180deg, 0deg]
+}
+
+# Swept tubular carry handles (authored with sweep + RMF, instanced on both ends)
+submesh handle {
+  topology closed
+  material steel_bright
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 60deg
+  }
+  sw_h: sweep profile=handle_bar path=handle_loop frame=rmf cap=true
+}
+
+instance handle_r of handle {
+  pos [0.0, 0.0, 0.0]
+}
+instance handle_l of handle {
+  pos [0.0, 0.0, 0.0]
+  rot [0deg, 180deg, 0deg]
+}
+
+# Revolved rim flange bolts (instanced x8 around the top armor rim)
+submesh bolt {
+  topology closed
+  material steel_bright
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 55deg
+  }
+  rev_b: revolve profile=hex_bolt axis=y segments=6 angle=360deg
+}
+
+instance bolt_0 of bolt { pos [-0.30, 0.398,  0.215] }
+instance bolt_1 of bolt { pos [-0.10, 0.398,  0.215] }
+instance bolt_2 of bolt { pos [ 0.10, 0.398,  0.215] }
+instance bolt_3 of bolt { pos [ 0.30, 0.398,  0.215] }
+instance bolt_4 of bolt { pos [-0.30, 0.398, -0.215] }
+instance bolt_5 of bolt { pos [-0.10, 0.398, -0.215] }
+instance bolt_6 of bolt { pos [ 0.10, 0.398, -0.215] }
+instance bolt_7 of bolt { pos [ 0.30, 0.398, -0.215] }

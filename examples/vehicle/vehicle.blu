@@ -1,0 +1,688 @@
+# Production-tier Reference-Driven Hard-Surface Armored Scout Rover
+# Modeled strictly from examples/vehicle/reference.png
+# Real dimensions: ~4.28m (L) x 1.88m (H) x 2.12m (W), +Y up, faces +Z
+# Workflow: multi-faceted chamfered & tapered armored hull, mirrored fenders & bumper,
+# roof optical sensor turret, swept roof rails & exhausts, 4 instanced off-road wheels + lug nuts,
+# weighted normals + face strength throughout.
+
+asset "armored_scout_rover" {
+  tier production
+  category hero
+}
+
+material hull_slate {
+  base_color [0.24, 0.28, 0.32]
+  metallic 0.42
+  roughness 0.40
+}
+
+material armor_gunmetal {
+  base_color [0.14, 0.16, 0.19]
+  metallic 0.60
+  roughness 0.35
+}
+
+material visor_glass {
+  base_color [0.06, 0.09, 0.12]
+  metallic 0.15
+  roughness 0.10
+}
+
+material tire_rubber {
+  base_color [0.08, 0.08, 0.09]
+  metallic 0.02
+  roughness 0.80
+}
+
+material alloy_rim {
+  base_color [0.46, 0.50, 0.54]
+  metallic 0.85
+  roughness 0.26
+}
+
+material steel_dark {
+  base_color [0.28, 0.30, 0.33]
+  metallic 0.82
+  roughness 0.32
+}
+
+# Detailed off-road tire + deep-dish alloy rim profile (revolved around X axis, r = 0.44m, width = 0.32m)
+profile rover_wheel {
+  p0  [0.000, -0.150]
+  p1  [0.085, -0.150]
+  p2  [0.100, -0.132]
+  p3  [0.145, -0.115]
+  p4  [0.215, -0.095]
+  p5  [0.248, -0.130]
+  p6  [0.262, -0.152]
+  p7  [0.320, -0.162]
+  p8  [0.375, -0.158]
+  p9  [0.415, -0.142]
+  p10 [0.436, -0.112]
+  p11 [0.440, -0.065]
+  p12 [0.440,  0.065]
+  p13 [0.436,  0.112]
+  p14 [0.415,  0.142]
+  p15 [0.375,  0.158]
+  p16 [0.320,  0.162]
+  p17 [0.262,  0.152]
+  p18 [0.248,  0.130]
+  p19 [0.215,  0.095]
+  p20 [0.145,  0.115]
+  p21 [0.100,  0.132]
+  p22 [0.085,  0.150]
+  p23 [0.000,  0.150]
+  closed false
+}
+
+# Optical turret main lens housing profile (revolved around Z axis)
+profile lens_barrel {
+  p0 [0.000, 0.000]
+  p1 [0.072, 0.000]
+  p2 [0.078, 0.025]
+  p3 [0.078, 0.145]
+  p4 [0.070, 0.165]
+  p5 [0.056, 0.165]
+  p6 [0.052, 0.135]
+  p7 [0.000, 0.135]
+  closed false
+}
+
+# Heavy wheel lug bolt profile
+profile lug_bolt {
+  p0 [0.000, 0.000]
+  p1 [0.020, 0.000]
+  p2 [0.020, 0.012]
+  p3 [0.015, 0.024]
+  p4 [0.000, 0.024]
+  closed false
+}
+
+# Solid steel axle profile
+profile axle_shaft {
+  p0 [0.000, -0.88]
+  p1 [0.055, -0.88]
+  p2 [0.068, -0.22]
+  p3 [0.095, -0.14]
+  p4 [0.095,  0.14]
+  p5 [0.068,  0.22]
+  p6 [0.055,  0.88]
+  p7 [0.000,  0.88]
+  closed false
+}
+
+# Tubular bar profile (12-point smooth polygon) for roof rails & exhausts
+profile pipe_12 {
+  p0  [ 0.022,  0.000]
+  p1  [ 0.019,  0.011]
+  p2  [ 0.011,  0.019]
+  p3  [ 0.000,  0.022]
+  p4  [-0.011,  0.019]
+  p5  [-0.019,  0.011]
+  p6  [-0.022,  0.000]
+  p7  [-0.019, -0.011]
+  p8  [-0.011, -0.019]
+  p9  [ 0.000, -0.022]
+  p10 [ 0.011, -0.019]
+  p11 [ 0.019, -0.011]
+  closed true
+}
+
+path roof_rail_path {
+  t0 [0.64, 1.66,  0.34]
+  t1 [0.64, 1.72,  0.30]
+  t2 [0.64, 1.73,  0.00]
+  t3 [0.64, 1.73, -0.35]
+  t4 [0.64, 1.72, -0.68]
+  t5 [0.64, 1.66, -0.73]
+  closed false
+}
+
+path exhaust_path {
+  t0 [0.46, 0.56, -1.40]
+  t1 [0.54, 0.52, -1.68]
+  t2 [0.58, 0.52, -1.94]
+  t3 [0.58, 0.54, -2.04]
+  closed false
+}
+
+# ============================================================================
+# 1. PRIMARY ARMORED HULL + CABIN (mirrored +X half, matches reference profile!)
+# ============================================================================
+submesh hull {
+  topology closed
+  material hull_slate
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # Longitudinal stations along Z matching reference.png exact coordinates:
+  # s0 = nose prow (z=2.12, y=0.72), s1 = nose bottom/top (z=1.98/1.96),
+  # s2 = cowl (z=1.02), s3 = windshield top (z=0.42), s4 = rear cabin roof (z=-0.78),
+  # s5 = rear deck step (z=-1.12), s6 = rear tail (z=-1.92), s7 = rear bumper point (z=-2.06)
+
+  # --- Center symmetry plane (x = 0.0) ---
+  # Lower belly rail (y ~ 0.40..0.44):
+  v m_lo0  0.00 0.44  1.98
+  v m_lo1  0.00 0.40  0.92
+  v m_lo2  0.00 0.40  0.42
+  v m_lo3  0.00 0.40 -0.88
+  v m_lo4  0.00 0.44 -1.86
+
+  # Mid beltline / prow-to-tail spine (y ~ 0.72..0.86):
+  v m_md0  0.00 0.72  2.12
+  v m_md1  0.00 0.76  1.02
+  v m_md2  0.00 0.76  0.42
+  v m_md3  0.00 0.78 -0.88
+  v m_md4  0.00 0.86 -2.06
+
+  # Upper hood / cabin-sill / rear deck line (y ~ 1.00..1.24):
+  v m_hi0  0.00 1.00  1.96
+  v m_hi1  0.00 1.12  1.02
+  v m_hi2  0.00 1.16  0.42
+  v m_hi3  0.00 1.24 -1.12
+  v m_hi4  0.00 1.18 -1.92
+
+  # --- Outer +X hull wall (tapered inward at nose, tail, and lower tumblehome!) ---
+  v r_lo0  0.66 0.44  1.92
+  v r_lo1  0.80 0.40  0.92
+  v r_lo2  0.80 0.40  0.42
+  v r_lo3  0.80 0.40 -0.88
+  v r_lo4  0.68 0.44 -1.80
+
+  v r_md0  0.76 0.72  2.06
+  v r_md1  0.92 0.76  1.02
+  v r_md2  0.92 0.76  0.42
+  v r_md3  0.92 0.78 -0.88
+  v r_md4  0.78 0.86 -2.00
+
+  v r_hi0  0.72 1.00  1.92
+  v r_hi1  0.88 1.12  1.02
+  v r_hi2  0.88 1.16  0.42
+  v r_hi3  0.86 1.24 -1.12
+  v r_hi4  0.74 1.18 -1.88
+
+  # Bottom skid plate (normal -Y)
+  f bot0 m_lo1 r_lo1 r_lo0 m_lo0
+  f bot1 m_lo2 r_lo2 r_lo1 m_lo1
+  f bot2 m_lo3 r_lo3 r_lo2 m_lo2
+  f bot3 m_lo4 r_lo4 r_lo3 m_lo3
+
+  # Front sloped wedge glacis nose (lower + upper)
+  f nose_lo m_lo0 r_lo0 r_md0 m_md0
+  f nose_hi m_md0 r_md0 r_hi0 m_hi0
+
+  # Rear angled diffuser + rear tail gate
+  f rear_lo r_lo4 m_lo4 m_md4 r_md4
+  f rear_hi r_md4 m_md4 m_hi4 r_hi4
+
+  # Top hood, cabin base, and rear deck (normal +Y)
+  f hood    m_hi0 r_hi0 r_hi1 m_hi1
+  f cab_f   m_hi1 r_hi1 r_hi2 m_hi2
+  f cab_m   m_hi2 r_hi2 r_hi3 m_hi3
+  f r_deck  m_hi3 r_hi3 r_hi4 m_hi4
+
+  # Side lower tumblehome skirts (normal +X, -Y)
+  f sd_lo0 r_lo0 r_lo1 r_md1 r_md0
+  f sd_lo1 r_lo1 r_lo2 r_md2 r_md1
+  f sd_lo2 r_lo2 r_lo3 r_md3 r_md2
+  f sd_lo3 r_lo3 r_lo4 r_md4 r_md3
+
+  # Side upper armored flanks (normal +X, +Y)
+  f sd_hi0 r_md0 r_md1 r_hi1 r_hi0
+  f sd_hi1 r_md1 r_md2 r_hi2 r_hi1
+  f sd_hi2 r_md2 r_md3 r_hi3 r_hi2
+  f sd_hi3 r_md3 r_md4 r_hi4 r_hi3
+
+  # Mirror across X=0 to form a clean watertight armored hull
+  mir_x: mirror plane=x
+
+  # Extrude the raked armored cabin superstructure from the unified cabin deck
+  ext_cab: extrude faces([cab_f, cab_m, mir_x.m.cab_f, mir_x.m.cab_m]) dist=0.48 dir=[0.0, 1.0, 0.0] mode=region
+  # Rake windshield back (+0.42m), shift mid roof station to 0.00m, slope rear fastback forward (-0.78m)
+  align faces(@ext_cab.caps) plane=y offset=1.66
+  scale faces(@ext_cab.caps) factor=[0.78, 1.0, 1.0] pivot=center
+  move verts(where(verts, in_box=[[-1.0, 1.60, 0.20], [1.0, 1.72, 0.60]])) delta=[0.0, 0.0, -0.42]
+  move verts(where(verts, in_box=[[-1.0, 1.60, 0.80], [1.0, 1.72, 1.20]])) delta=[0.0, 0.0, -0.60]
+  move verts(where(verts, in_box=[[-1.0, 1.60, -1.25], [1.0, 1.72, -0.95]])) delta=[0.0, 0.0, 0.34]
+
+  # Recess the raked armored front windshield cleanly using a semantic normal query on @ext_cab.sides
+  ins_wind: inset faces(@ext_cab.sides) & where(faces, normal ~= [0.0, 0.65, 0.75], tol=35deg) amount=0.075 mode=region
+  move faces(@ins_wind.inner) along=normal dist=-0.035 mode=average
+
+  # Recessed hood cooling intake vent & rear engine deck hatch
+  ins_hood: inset faces([hood, mir_x.m.hood]) amount=0.12 mode=region
+  move faces(@ins_hood.inner) along=normal dist=-0.028 mode=average
+
+  ins_rear: inset faces([r_deck, mir_x.m.r_deck]) amount=0.10 mode=region
+  move faces(@ins_rear.inner) along=normal dist=-0.026 mode=average
+
+  # Side door recessed armor panels
+  ins_door_r: inset faces([sd_hi2]) amount=0.065 mode=region
+  move faces(@ins_door_r.inner) along=normal dist=-0.022 mode=average
+  ins_door_l: inset faces([mir_x.m.sd_hi2]) amount=0.065 mode=region
+  move faces(@ins_door_l.inner) along=normal dist=-0.022 mode=average
+
+  # Multi-segment bevel on all primary & secondary armored edges
+  bev_h: bevel edges(where(edges, angle > 20deg)) width=0.018 segments=3 profile=0.5
+
+  # Weighted normals face strength: flat armor plates stay crisp, bevels catch clean studio highlights
+  face_strength strong faces(all) - faces(@bev_h.faces)
+  face_strength weak   faces(@bev_h.faces)
+}
+
+# ============================================================================
+# 2. SIDE ARMORED CABIN VISOR WINDOWS (mirrored dark tinted armored glass)
+# ============================================================================
+submesh side_visor {
+  topology closed
+  material visor_glass
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # Flush-mounted trapezoidal side window frame matching reference.png visor silhouette
+  v i0 0.72 1.18  0.80
+  v i1 0.67 1.56  0.46
+  v i2 0.67 1.56 -0.66
+  v i3 0.74 1.24 -0.82
+
+  v o0 0.87 1.18  0.80
+  v o1 0.74 1.56  0.46
+  v o2 0.74 1.56 -0.66
+  v o3 0.86 1.24 -0.82
+
+  f inner i1 i2 i3 i0
+  f outer o3 o2 o1 o0
+  f bot   i3 o3 o0 i0
+  f top   o1 o2 i2 i1
+  f front o0 o1 i1 i0
+  f back  i2 o2 o3 i3
+
+  mir_v: mirror plane=x
+  bev_v: bevel edges(where(edges, angle > 25deg)) width=0.010 segments=2 profile=0.5
+  face_strength strong faces(all) - faces(@bev_v.faces)
+  face_strength weak   faces(@bev_v.faces)
+}
+
+# ============================================================================
+# 3. FLARED TRAPEZOIDAL WHEEL-ARCH FENDERS (front & rear, mirrored across X)
+# ============================================================================
+submesh front_fender {
+  topology closed
+  material armor_gunmetal
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # 3-segment trapezoidal arch over front wheel (center z=1.36, y=0.44, r=0.44)
+  # Inner mounting edge at x=0.80, outer flared lip at x=1.05
+  v i0  0.80 0.62  1.94
+  v i1  0.80 1.04  1.76
+  v i2  0.80 1.06  0.96
+  v i3  0.80 0.60  0.80
+  v i4  0.80 0.60  0.94
+  v i5  0.80 0.94  1.06
+  v i6  0.80 0.94  1.66
+  v i7  0.80 0.62  1.80
+
+  v o0  1.04 0.62  1.92
+  v o1  1.05 1.02  1.74
+  v o2  1.05 1.04  0.98
+  v o3  1.04 0.60  0.82
+  v o4  1.02 0.60  0.95
+  v o5  1.02 0.93  1.07
+  v o6  1.02 0.93  1.65
+  v o7  1.02 0.62  1.79
+
+  # Outer arch band faces (+X outward)
+  f out_f o7 o6 o1 o0
+  f out_t o6 o5 o2 o1
+  f out_r o5 o4 o3 o2
+
+  # Inner wall faces (-X outward)
+  f in_f  i0 i1 i6 i7
+  f in_t  i1 i2 i5 i6
+  f in_r  i2 i3 i4 i5
+
+  # Top & front/rear outer perimeter
+  f rim_f o0 o1 i1 i0
+  f rim_t o1 o2 i2 i1
+  f rim_r o2 o3 i3 i2
+  f end_r o3 o4 i4 i3
+  f end_f o7 o0 i0 i7
+
+  # Underside wheel-well arch liner
+  f und_r o4 o5 i5 i4
+  f und_t o5 o6 i6 i5
+  f und_f o6 o7 i7 i6
+
+  mir_ff: mirror plane=x
+  bev_ff: bevel edges(where(edges, angle > 20deg)) width=0.012 segments=4 profile=0.5
+  face_strength strong faces(all) - faces(@bev_ff.faces)
+  face_strength weak   faces(@bev_ff.faces)
+}
+
+submesh rear_fender {
+  topology closed
+  material armor_gunmetal
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # 3-segment trapezoidal arch over rear wheel (center z=-1.32, y=0.44, r=0.44)
+  v i0  0.80 0.60 -0.76
+  v i1  0.80 1.06 -0.94
+  v i2  0.80 1.04 -1.72
+  v i3  0.80 0.62 -1.90
+  v i4  0.80 0.62 -1.76
+  v i5  0.80 0.94 -1.62
+  v i6  0.80 0.94 -1.04
+  v i7  0.80 0.60 -0.90
+
+  v o0  1.04 0.60 -0.78
+  v o1  1.05 1.04 -0.96
+  v o2  1.05 1.02 -1.70
+  v o3  1.04 0.62 -1.88
+  v o4  1.02 0.62 -1.75
+  v o5  1.02 0.93 -1.61
+  v o6  1.02 0.93 -1.05
+  v o7  1.02 0.60 -0.91
+
+  f out_f o7 o6 o1 o0
+  f out_t o6 o5 o2 o1
+  f out_r o5 o4 o3 o2
+
+  f in_f  i0 i1 i6 i7
+  f in_t  i1 i2 i5 i6
+  f in_r  i2 i3 i4 i5
+
+  f rim_f o0 o1 i1 i0
+  f rim_t o1 o2 i2 i1
+  f rim_r o2 o3 i3 i2
+  f end_r o3 o4 i4 i3
+  f end_f o7 o0 i0 i7
+
+  f und_r o4 o5 i5 i4
+  f und_t o5 o6 i6 i5
+  f und_f o6 o7 i7 i6
+
+  mir_rf: mirror plane=x
+  bev_rf: bevel edges(where(edges, angle > 20deg)) width=0.012 segments=4 profile=0.5
+  face_strength strong faces(all) - faces(@bev_rf.faces)
+  face_strength weak   faces(@bev_rf.faces)
+}
+
+# ============================================================================
+# 4. HEAVY FRONT ARMORED BRUSH BUMPER (mirrored, beveled)
+# ============================================================================
+submesh front_bumper {
+  topology closed
+  material armor_gunmetal
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  v m0 0.00 0.52 2.00
+  v m1 0.00 0.52 2.12
+  v m2 0.00 0.62 2.22
+  v m3 0.00 0.80 2.20
+  v m4 0.00 0.84 2.06
+
+  v r0 0.72 0.52 1.94
+  v r1 0.76 0.52 2.04
+  v r2 0.78 0.62 2.14
+  v r3 0.78 0.80 2.12
+  v r4 0.72 0.84 1.98
+
+  # Split end cap into 2 quads cleanly (add midpoint on back vertical edge)
+  v m_mid 0.00 0.68 2.02
+  v r_mid 0.72 0.68 1.96
+
+  f bot   m0 r0 r1 m1
+  f fr0   m1 r1 r2 m2
+  f fr1   m2 r2 r3 m3
+  f top   m3 r3 r4 m4
+  f bk0   r0 m0 m_mid r_mid
+  f bk1   r_mid m_mid m4 r4
+  f sd0   r_mid r2 r1 r0
+  f sd1   r4 r3 r2 r_mid
+
+  mir_bm: mirror plane=x
+  bev_bm: bevel edges(where(edges, angle > 20deg)) width=0.010 segments=4 profile=0.5
+  face_strength strong faces(all) - faces(@bev_bm.faces)
+  face_strength weak   faces(@bev_bm.faces)
+}
+
+# ============================================================================
+# 5. ROOF OPTICAL SENSOR POD + REVOLVED LENS BARREL
+# ============================================================================
+submesh sensor_pod {
+  topology closed
+  material armor_gunmetal
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+
+  # Sloped trapezoidal armored sensor housing on roof (z = -0.64..0.08, y = 1.66..1.88)
+  v m_fb 0.00 1.65  0.08
+  v m_bb 0.00 1.65 -0.64
+  v m_ft 0.00 1.88  0.00
+  v m_bt 0.00 1.88 -0.54
+
+  v r_fb 0.34 1.65  0.08
+  v r_bb 0.34 1.65 -0.64
+  v r_ft 0.26 1.88  0.00
+  v r_bt 0.26 1.88 -0.54
+
+  f bot   m_bb r_bb r_fb m_fb
+  f front m_fb r_fb r_ft m_ft
+  f top   m_ft r_ft r_bt m_bt
+  f back  r_bb m_bb m_bt r_bt
+  f side  r_fb r_bb r_bt r_ft
+
+  mir_sp: mirror plane=x
+  bev_sp: bevel edges(where(edges, angle > 20deg)) width=0.012 segments=3 profile=0.5
+  face_strength strong faces(all) - faces(@bev_sp.faces)
+  face_strength weak   faces(@bev_sp.faces)
+}
+
+submesh sensor_lens {
+  topology closed
+  material steel_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_l: revolve profile=lens_barrel axis=z origin=[0.0, 1.775, 0.00] segments=32 angle=360deg
+}
+
+# ============================================================================
+# 6. SWEPT ROOF RAILS & DUAL EXHAUST PIPES (instanced left & right)
+# ============================================================================
+submesh roof_rail {
+  topology closed
+  material steel_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 55deg
+  }
+  sw_r: sweep profile=pipe_12 path=roof_rail_path frame=rmf cap=true
+}
+
+instance roof_rail_r of roof_rail { pos [0.0, 0.0, 0.0] }
+instance roof_rail_l of roof_rail { pos [0.0, 0.0, 0.0] scale [-1.0, 1.0, 1.0] }
+
+submesh exhaust_pipe {
+  topology closed
+  material steel_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 55deg
+  }
+  sw_ex: sweep profile=pipe_12 path=exhaust_path frame=rmf cap=true
+}
+
+instance exhaust_r of exhaust_pipe { pos [0.0, 0.0, 0.0] }
+instance exhaust_l of exhaust_pipe { pos [0.0, 0.0, 0.0] scale [-1.0, 1.0, 1.0] }
+
+# ============================================================================
+# 7. SOLID AXLES (x2), DEEP-TREAD WHEELS (x4), AND HUB LUG BOLTS (x24)
+# ============================================================================
+submesh axle {
+  topology closed
+  material steel_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 50deg
+  }
+  rev_ax: revolve profile=axle_shaft axis=x segments=24 angle=360deg
+}
+
+instance axle_front of axle { pos [0.0, 0.44,  1.36] }
+instance axle_rear  of axle { pos [0.0, 0.44, -1.32] }
+
+submesh wheel {
+  topology closed
+  material tire_rubber
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 42deg
+  }
+  rev_w: revolve profile=rover_wheel axis=x segments=64 angle=360deg
+}
+
+instance wheel_fl of wheel { pos [-0.88, 0.44,  1.36] }
+instance wheel_fr of wheel { pos [ 0.88, 0.44,  1.36] }
+instance wheel_rl of wheel { pos [-0.88, 0.44, -1.32] }
+instance wheel_rr of wheel { pos [ 0.88, 0.44, -1.32] }
+
+# Alloy wheel hubcaps (instanced x4)
+submesh wheel_hub {
+  topology closed
+  material alloy_rim
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_hb: revolve profile=lug_bolt axis=x segments=36 angle=360deg
+  transform scale=[1.2, 5.5, 5.5]
+}
+
+instance hub_fl of wheel_hub { pos [-1.03, 0.44,  1.36] rot [0deg, 180deg, 0deg] }
+instance hub_fr of wheel_hub { pos [ 1.03, 0.44,  1.36] }
+instance hub_rl of wheel_hub { pos [-1.03, 0.44, -1.32] rot [0deg, 180deg, 0deg] }
+instance hub_rr of wheel_hub { pos [ 1.03, 0.44, -1.32] }
+
+# Headlight pods (revolved armored bezels, instanced left & right on front nose)
+submesh headlight {
+  topology closed
+  material alloy_rim
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  rev_hl: revolve profile=lens_barrel axis=z segments=32 angle=360deg
+  transform scale=[0.95, 0.95, 0.55]
+}
+
+instance headlight_r of headlight { pos [ 0.54, 0.86, 1.98] }
+instance headlight_l of headlight { pos [-0.54, 0.86, 1.98] }
+
+# Wheel lug bolts (6 per wheel x 4 wheels = 24 instanced tertiary lug bolts!)
+submesh lug_nut {
+  topology closed
+  material steel_dark
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 50deg
+  }
+  rev_ln: revolve profile=lug_bolt axis=x segments=12 angle=360deg
+}
+
+# Front-right wheel lugs (around x=1.02, y=0.44, z=1.36, r=0.145)
+instance lug_fr_0 of lug_nut { pos [ 1.02, 0.585,  1.360] }
+instance lug_fr_1 of lug_nut { pos [ 1.02, 0.512,  1.486] }
+instance lug_fr_2 of lug_nut { pos [ 1.02, 0.368,  1.486] }
+instance lug_fr_3 of lug_nut { pos [ 1.02, 0.295,  1.360] }
+instance lug_fr_4 of lug_nut { pos [ 1.02, 0.368,  1.234] }
+instance lug_fr_5 of lug_nut { pos [ 1.02, 0.512,  1.234] }
+
+# Rear-right wheel lugs (around x=1.02, y=0.44, z=-1.32, r=0.145)
+instance lug_rr_0 of lug_nut { pos [ 1.02, 0.585, -1.320] }
+instance lug_rr_1 of lug_nut { pos [ 1.02, 0.512, -1.194] }
+instance lug_rr_2 of lug_nut { pos [ 1.02, 0.368, -1.194] }
+instance lug_rr_3 of lug_nut { pos [ 1.02, 0.295, -1.320] }
+instance lug_rr_4 of lug_nut { pos [ 1.02, 0.368, -1.446] }
+instance lug_rr_5 of lug_nut { pos [ 1.02, 0.512, -1.446] }
+
+# Front-left wheel lugs
+instance lug_fl_0 of lug_nut { pos [-1.02, 0.585,  1.360] rot [0deg, 180deg, 0deg] }
+instance lug_fl_1 of lug_nut { pos [-1.02, 0.512,  1.486] rot [0deg, 180deg, 0deg] }
+instance lug_fl_2 of lug_nut { pos [-1.02, 0.368,  1.486] rot [0deg, 180deg, 0deg] }
+instance lug_fl_3 of lug_nut { pos [-1.02, 0.295,  1.360] rot [0deg, 180deg, 0deg] }
+instance lug_fl_4 of lug_nut { pos [-1.02, 0.368,  1.234] rot [0deg, 180deg, 0deg] }
+instance lug_fl_5 of lug_nut { pos [-1.02, 0.512,  1.234] rot [0deg, 180deg, 0deg] }
+
+# Rear-left wheel lugs
+instance lug_rl_0 of lug_nut { pos [-1.02, 0.585, -1.320] rot [0deg, 180deg, 0deg] }
+instance lug_rl_1 of lug_nut { pos [-1.02, 0.512, -1.194] rot [0deg, 180deg, 0deg] }
+instance lug_rl_2 of lug_nut { pos [-1.02, 0.368, -1.194] rot [0deg, 180deg, 0deg] }
+instance lug_rl_3 of lug_nut { pos [-1.02, 0.295, -1.320] rot [0deg, 180deg, 0deg] }
+instance lug_rl_4 of lug_nut { pos [-1.02, 0.368, -1.446] rot [0deg, 180deg, 0deg] }
+instance lug_rl_5 of lug_nut { pos [-1.02, 0.512, -1.446] rot [0deg, 180deg, 0deg] }
+
+# Armored rear deck cooling louver slats (4 instanced beveled slats)
+submesh deck_louver {
+  topology closed
+  material armor_gunmetal
+  shading {
+    normals weighted
+    weight area_angle
+    auto_smooth 45deg
+  }
+  v a0 -0.44 0.000 -0.045
+  v a1  0.44 0.000 -0.045
+  v a2  0.44 0.000  0.045
+  v a3 -0.44 0.000  0.045
+  v b0 -0.42 0.032 -0.032
+  v b1  0.42 0.032 -0.032
+  v b2  0.42 0.022  0.036
+  v b3 -0.42 0.022  0.036
+
+  f bot   a0 a1 a2 a3
+  f top   b0 b3 b2 b1
+  f front a3 a2 b2 b3
+  f back  a1 a0 b0 b1
+  f right a2 a1 b1 b2
+  f left  a0 a3 b3 b0
+
+  bev_lv: bevel edges(all) width=0.005 segments=3 profile=0.5
+  face_strength strong faces(all) - faces(@bev_lv.faces)
+  face_strength weak   faces(@bev_lv.faces)
+}
+
+instance louver_0 of deck_louver { pos [0.0, 1.205, -1.26] }
+instance louver_1 of deck_louver { pos [0.0, 1.198, -1.42] }
+instance louver_2 of deck_louver { pos [0.0, 1.191, -1.58] }
+instance louver_3 of deck_louver { pos [0.0, 1.184, -1.74] }
